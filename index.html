@@ -272,13 +272,22 @@ input,textarea,button{font:inherit;color:inherit}
 
   </div>
   <div data-screen-label="vision" style="display:{{ show.vision }};animation:none">
-  <section id="vision" style="padding:96px clamp(20px,4vw,48px) 120px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:28px">
+  <section id="vision" style="padding:96px clamp(20px,4vw,48px) 72px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:28px">
     <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#c5e36b">The HYPHA Vision — HYPHA Distributed Compute for the Real World</div>
-    <p style="margin:0;font-size:clamp(34px,5vw,68px);line-height:1.02;letter-spacing:-0.035em;font-weight:500;max-width:1100px;text-wrap:balance">A world where compute is abundant, democratized, and accessible to everyone.</p>
-    <p style="margin:0;font-size:19px;line-height:1.6;color:#cfcabe;max-width:760px;text-wrap:pretty">HYPHA is building a distributed compute fabric from the hardware the world already owns—connecting existing processors, systems, and devices so their available resources can work together. By breaking down the barriers between hardware, operating systems, and locations, HYPHA transforms computing resources into accessible shared capacity, creating a path toward a more open, resilient, and sovereign compute future.</p>
+    <p style="margin:0;font-size:clamp(34px,5vw,68px);line-height:1.02;letter-spacing:-0.035em;font-weight:500;text-wrap:balance">A world where compute is abundant, democratized, and accessible to everyone.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:56px;align-items:center;margin-top:20px">
+      <div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:28px">
+    <p style="margin:0;font-size:19px;line-height:1.6;color:#cfcabe;text-wrap:pretty">HYPHA is building a distributed compute fabric from the hardware the world already owns—connecting existing processors, systems, and devices so their available resources can work together. By breaking down the barriers between hardware, operating systems, and locations, HYPHA transforms computing resources into accessible shared capacity, creating a path toward a more open, resilient, and sovereign compute future.</p>
+        <button sc-camel-on-click="{{ toggleBarriers }}" style="align-self:flex-start;cursor:pointer;border:1px solid #c5e36b;border-radius:999px;background:{{ barrierBtnBg }};color:{{ barrierBtnFg }};padding:12px 20px;font-family:'JetBrains Mono',monospace;font-size:12px;transition:all .25s" style-hover="background:#c5e36b;color:#0e0d0b">{{ barrierBtn }}</button>
+      </div>
+      <div style="flex:1 1 420px;min-width:0;border:1px solid #3a372f;background:#13120f;border-radius:4px;display:flex;flex-direction:column">
+        <div style="position:relative;height:360px"><canvas data-net="vision" ref="{{ visionRef }}" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas></div>
+        <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid #2a2823;font-family:'JetBrains Mono',monospace;font-size:11px;color:#a39d90"><span>{{ barrierState }}</span><span style="color:#c5e36b">{{ barrierCount }}</span></div>
+      </div>
+    </div>
   </section>
 
-  <section id="does" style="padding:0 clamp(20px,4vw,48px) 120px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
+  <section id="does" style="padding:24px clamp(20px,4vw,48px) 72px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
     <h2 style="margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:500;letter-spacing:-0.03em">What HYPHA Does</h2>
     <div style="display:flex;flex-direction:column;border-top:1px solid #2a2823">
       <sc-for list="{{ does }}" as="d" hint-placeholder-count="5">
@@ -331,7 +340,7 @@ input,textarea,button{font:inherit;color:inherit}
 
   </div>
   <div data-screen-label="vision2" style="display:{{ show.vision2 }};animation:none">
-  <section id="why" style="padding:120px clamp(20px,4vw,48px);max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:64px">
+  <section id="why" style="padding:24px clamp(20px,4vw,48px) 96px;max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:64px">
     <div style="display:flex;flex-direction:column;gap:24px">
       <h2 style="margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:500;letter-spacing:-0.03em">Why HYPHA Matters</h2>
       <sc-for list="{{ why }}" as="w" hint-placeholder-count="3">
@@ -341,7 +350,7 @@ input,textarea,button{font:inherit;color:inherit}
     <p style="margin:0;font-size:clamp(26px,3vw,38px);line-height:1.2;letter-spacing:-0.02em;font-weight:500;align-self:center;text-wrap:pretty">HYPHA helps organizations get more from the compute resources they already have by removing traditional hardware and operating system boundaries.</p>
   </section>
 
-  <section id="pillars" style="padding:0 clamp(20px,4vw,48px) 120px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;border-top:1px solid #2a2823">
+  <section id="pillars" style="padding:0 0 120px;margin:0 max(clamp(20px,4vw,48px), calc((100% - 1224px) / 2));display:flex;flex-direction:column;border-top:1px solid #2a2823">
     <sc-for list="{{ pillars }}" as="p" hint-placeholder-count="5">
       <div sc-camel-on-click="{{ p.onClick }}" sc-camel-on-mouse-enter="{{ p.onClick }}" style="cursor:pointer;border-bottom:1px solid #2a2823;padding:28px 0;display:grid;grid-template-columns:64px 1fr;gap:16px">
         <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:{{ p.numColor }};padding-top:12px">{{ p.n }}</span>
@@ -455,10 +464,12 @@ input,textarea,button{font:inherit;color:inherit}
 <script type="text/x-dc" data-dc-script="">
 class Component extends DCLogic {
   TABS = [['home', 'Home'], ['console', 'Console'], ['vision', 'The HYPHA Vision'], ['results', 'Verified Results'], ['papers', 'White Papers'], ['about', 'About TKT, Inc.'], ['contact', 'Contact']];
-  state = { tab: 'home', heroCount: 0, os: 'Linux', workload: 'COBOL', fleet: [], log: [], bench: 0, t: 1, paper: 0, pillar: 0,
+  state = { barriersOpen: false, tab: 'home', heroCount: 0, os: 'Linux', workload: 'COBOL', fleet: [], log: [], bench: 0, t: 1, paper: 0, pillar: 0,
     form: { name: '', email: '', message: '', consent: false }, errors: { name: '', email: '', message: '', consent: '' }, sent: false, tried: false };
   heroRef = (el) => { if (el) this._heroEl = el; };
   consoleRef = (el) => { if (el) this._conEl = el; };
+  visionRef = (el) => { if (el) this._visEl = el; };
+  setBarriers(open) { this.setState({ barriersOpen: open }); (this.crossEdges || []).forEach(e => { e.hide = !open; }); }
   nextId = 1;
   weights = { 'Laptop': 1, 'Workstation': 2, 'Server': 3, 'GPU node': 4, 'TPU/NPU': 2 };
   benches = [
@@ -491,11 +502,12 @@ class Component extends DCLogic {
     net.add = (n) => {
       const W = net.W || 16, H = net.H || 9;
       Object.assign(n, { born: performance.now(), status: n.status || 'live' });
-      net.nodes.map(m => ({ m, d: Math.hypot((m.fx - n.fx) * W, (m.fy - n.fy) * H) })).sort((a, b) => a.d - b.d).slice(0, net.nodes.length > 4 ? 3 : 2)
+      if (!opts.manual) net.nodes.map(m => ({ m, d: Math.hypot((m.fx - n.fx) * W, (m.fy - n.fy) * H) })).sort((a, b) => a.d - b.d).slice(0, net.nodes.length > 4 ? 3 : 2)
         .forEach(o => { const e = { a: o.m, b: n, o1: rnd(-.3, .3), o2: rnd(-.3, .3), p: 0, sp: rnd(.006, .014), pulses: [], br: [] }; for (let i = 0; i < 3; i++) e.br.push({ t: rnd(.15, .85), ang: rnd(-1.3, 1.3), len: rnd(10, 32) }); net.edges.push(e); });
       net.nodes.push(n);
     };
     net.hit = (x, y) => { let best = null, bd = 28; net.nodes.forEach(n => { const d = Math.hypot(n.fx * net.W - x, n.fy * net.H - y); if (d < bd) { bd = d; best = n; } }); return best; };
+    net.link = (a, b, extra) => { const e = Object.assign({ a, b, o1: rnd(-.25, .25), o2: rnd(-.25, .25), p: 0, sp: rnd(.008, .016), pulses: [], br: [] }, extra || {}); for (let i = 0; i < 2; i++) e.br.push({ t: rnd(.2, .8), ang: rnd(-1.3, 1.3), len: rnd(8, 22) }); net.edges.push(e); return e; };
     net.setStatus = (id, s) => { const n = net.nodes.find(x => x.id === id); if (n) n.status = s; };
     const pt = (e, t) => {
       const W = net.W, H = net.H, ax = e.a.fx * W, ay = e.a.fy * H, bx = e.b.fx * W, by = e.b.fy * H, dx = bx - ax, dy = by - ay;
@@ -508,7 +520,9 @@ class Component extends DCLogic {
       if (!net.c || !net.c.isConnected) return;
       const rr = net.c.getBoundingClientRect(); if (rr.width !== net.W || rr.height !== net.H) net.fit();
       const ctx = net.ctx, W = net.W, H = net.H; ctx.clearRect(0, 0, W, H); ctx.lineWidth = 1;
+      if (opts.before) opts.before(ctx, W, H, now);
       net.edges.forEach(e => {
+        if (e.hide) { e.p = Math.max(0, e.p - .05); if (e.p < .02) return; }
         const bad = e.a.status === 'failed' || e.b.status === 'failed', rec = e.a.status === 'recovering' || e.b.status === 'recovering';
         const target = bad ? .22 : 1; e.p += (target - e.p) * (bad ? .08 : 0) + (bad ? 0 : (e.p < 1 ? e.sp : 0)); e.p = Math.min(1, e.p);
         const col = bad ? COL.failed : rec ? COL.recovering : COL.live;
@@ -537,8 +551,8 @@ class Component extends DCLogic {
         ctx.fillStyle = `rgba(${col},${n === hov ? .28 : .13})`; ctx.beginPath(); ctx.arc(x, y, 16 * age * pulse, 0, 7); ctx.fill();
         ctx.fillStyle = n.status === 'live' ? '#ece8df' : `rgb(${col})`; ctx.beginPath(); ctx.arc(x, y, (n.big ? 5 : 3.5) * age, 0, 7); ctx.fill();
         const lw = Math.max(ctx.measureText(n.label).width, n.sub ? ctx.measureText(n.sub).width : 0), flip = x + 10 + lw + 6 > W;
-        ctx.textAlign = flip ? 'right' : 'left'; const lx = flip ? x - 10 : x + 10;
-        ctx.fillStyle = n.status === 'live' ? 'rgba(236,232,223,.55)' : `rgba(${col},.95)`; ctx.fillText(n.label, lx, y - 8);
+        ctx.textAlign = opts.labelAbove ? 'center' : flip ? 'right' : 'left'; const lx = opts.labelAbove ? x : flip ? x - 10 : x + 10;
+        ctx.fillStyle = n.status === 'live' ? 'rgba(236,232,223,.55)' : `rgba(${col},.95)`; ctx.fillText(n.label, lx, opts.labelAbove ? y - 20 : y - 8);
         if (n.sub) { ctx.fillStyle = 'rgba(163,157,144,.6)'; ctx.fillText(n.sub, lx, y + 5); }
         ctx.textAlign = 'left';
       });
@@ -552,6 +566,7 @@ class Component extends DCLogic {
     this.setState({ tab: k }); window.scrollTo(0, 0);
     try { history.replaceState(null, '', '#' + k); } catch (err) {}
     if (k === 'results') this.replay();
+    if (k === 'vision') { this.setBarriers(false); this.later(() => this.state.tab === 'vision' && this.setBarriers(true), 1400); }
   }
   componentDidMount() {
     const h = (location.hash || '').slice(1); if (this.TABS.some(t => t[0] === h)) this.setState({ tab: h });
@@ -569,8 +584,24 @@ class Component extends DCLogic {
     this.con.add({ fx: .5, fy: .5, label: 'HYPHA FABRIC', big: true, id: 0 });
     [['Laptop', 'Windows'], ['Workstation', 'Ubuntu'], ['Server', 'Red Hat'], ['GPU node', 'Rocky']].forEach(([k, o]) => this.addDevice(k, o, true));
     this.setState({ heroCount: this.hero.nodes.length, log: ['fabric formed · 4 agents · 4 operating systems'] });
+    this.barrierA = 1;
+    this.vis = this.makeNet(() => (this._visEl && this._visEl.isConnected) ? this._visEl : document.querySelector('canvas[data-net="vision"]'), {
+      manual: true, labelAbove: true, pulseRate: .012,
+      before: (ctx, W, H) => {
+        const target = this.state.barriersOpen ? 0 : 1; this.barrierA += (target - this.barrierA) * .08;
+        ctx.font = '10px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+        [['HARDWARE', 1 / 6], ['OPERATING SYSTEMS', .5], ['LOCATIONS', 5 / 6]].forEach(([t, x]) => { ctx.fillStyle = 'rgba(163,157,144,.8)'; ctx.fillText(t, x * W, 22); });
+        ctx.textAlign = 'left';
+        if (this.barrierA > .02) { ctx.strokeStyle = `rgba(240,138,85,${(.7 * this.barrierA).toFixed(3)})`; ctx.lineWidth = 2; ctx.setLineDash([6, 6]); [1 / 3, 2 / 3].forEach(x => { const y0 = H * (1 - this.barrierA) * .5; ctx.beginPath(); ctx.moveTo(x * W, 34 + y0); ctx.lineTo(x * W, H - 12 - y0); ctx.stroke(); }); ctx.setLineDash([]); ctx.lineWidth = 1; }
+      }
+    });
+    const groups = [['CPU', 'GPU', 'TPU/NPU', 'LAPTOP'], ['WINDOWS', 'LINUX', 'UBUNTU', 'RED HAT'], ['ON-PREMISE', 'AIR-GAPPED', 'REMOTE SITE']];
+    const G = groups.map((g, gi) => g.map((label, i) => { const n = { label, fx: (gi + .5) / 3 + ((i % 2) ? .045 : -.045), fy: .22 + i * (.64 / (g.length - 1)) }; this.vis.add(n); return n; }));
+    G.forEach(g => g.forEach((n, i) => { if (i) this.vis.link(g[i - 1], n); }));
+    this.crossEdges = [];
+    [[0, 1], [1, 2], [0, 2]].forEach(([x, y]) => G[x].forEach((n, i) => { const m = G[y][i % G[y].length]; if ((i + x + y) % 2 === 0 || x + 1 === y) this.crossEdges.push(this.vis.link(n, m, { hide: true })); }));
     let last = 0;
-    const loop = () => { cancelAnimationFrame(this._raf); const now = performance.now(); last = now; this.hero.draw(now); this.con.draw(now); this._raf = requestAnimationFrame(loop); };
+    const loop = () => { cancelAnimationFrame(this._raf); const now = performance.now(); last = now; this.hero.draw(now); this.con.draw(now); this.vis && this.vis.draw(now); this._raf = requestAnimationFrame(loop); };
     this._raf = requestAnimationFrame(loop);
     this._wd = setInterval(() => { if (performance.now() - last > 60) loop(); }, 33);
     this.replay();
@@ -621,7 +652,12 @@ class Component extends DCLogic {
       goHome: (e) => this.setTab('home', e), goContact: (e) => this.setTab('contact', e), goConsole: (e) => this.setTab('console', e),
       nextLabel: nx ? nx[1] : '', nextVis: nx ? 'visible' : 'hidden', goNext: () => nx && this.setTab(nx[0]),
       prevLabel: pv ? pv[1] : '', prevVis: pv ? 'visible' : 'hidden', goPrev: () => pv && this.setTab(pv[0]),
-      heroRef: this.heroRef, consoleRef: this.consoleRef, heroCount: st.heroCount,
+      heroRef: this.heroRef, visionRef: this.visionRef,
+      toggleBarriers: () => this.setBarriers(!st.barriersOpen),
+      barrierBtn: st.barriersOpen ? 'Restore the barriers' : 'Break down the barriers →',
+      barrierBtnBg: st.barriersOpen ? 'transparent' : '#c5e36b', barrierBtnFg: st.barriersOpen ? '#c5e36b' : '#0e0d0b',
+      barrierState: st.barriersOpen ? 'Hardware, operating systems, and locations working together as shared capacity' : 'Separate silos: hardware, operating systems, locations',
+      barrierCount: st.barriersOpen ? '1 compute fabric' : '3 isolated pools', consoleRef: this.consoleRef, heroCount: st.heroCount,
       osList: D.os.map(k => Object.assign({ k, onClick: () => this.setState({ os: k }) }, pill(k === st.os))),
       kinds: Object.keys(this.weights).map(k => ({ k, onClick: () => this.addDevice(k) })),
       workloads: D.systems.map(k => Object.assign({ k, onClick: () => { this.setState({ workload: k }); this.pushLog(`${k} workload attached as-is — augmented, not rewritten`); } }, pill(k === st.workload))),

@@ -263,7 +263,7 @@ input,textarea,button{font:inherit;color:inherit}
 
       <div style="flex:2 1 440px;min-width:0;display:flex;flex-direction:column">
         <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:12px">
-          <span>unified fabric · <span style="color:var(--accent)">{{ liveCount }} of {{ fleetCount }} agents live</span></span>
+          <span>unified fabric · <span style="color:var(--accent)">{{ liveCount }} of {{ fleetCount }} nodes live</span></span>
           <span style="color:var(--muted)">click a node to simulate a failure</span>
         </div>
         <div style="position:relative;height:420px">
@@ -608,7 +608,7 @@ class Component extends DCLogic {
     });
     this.con.add({ fx: .5, fy: .5, label: 'HYPHA FABRIC', big: true, id: 0 });
     [['Laptop', 'Windows'], ['Workstation', 'Ubuntu'], ['Server', 'Red Hat'], ['GPU node', 'Rocky']].forEach(([k, o]) => this.addDevice(k, o, true));
-    this.setState({ heroCount: this.hero.nodes.length, log: ['fabric formed · 4 agents · 4 operating systems'] });
+    this.setState({ heroCount: this.hero.nodes.length, log: ['fabric formed · 4 nodes · 4 operating systems'] });
     this.barrierA = 1;
     this.vis = this.makeNet(() => (this._visEl && this._visEl.isConnected) ? this._visEl : document.querySelector('canvas[data-net="vision"]'), {
       manual: true, labelAbove: true, pulseRate: .012,
@@ -645,17 +645,17 @@ class Component extends DCLogic {
   }
   addDevice(kind, osOverride, silent) {
     if (this.state.fleet.length >= 14) return this.pushLog('fleet limit for this demo reached');
-    const id = this.nextId++, os = osOverride || this.state.os, name = `agent-${String(id).padStart(2, '0')}`;
+    const id = this.nextId++, os = osOverride || this.state.os, name = `node-${String(id).padStart(2, '0')}`;
     this.con.add(Object.assign({ id, label: name, sub: `${kind} / ${os}` }, this.spot()));
     this.setState(s => ({ fleet: s.fleet.concat([{ id, kind, os, status: 'live' }]) }));
     if (!silent) this.pushLog(`${name} · ${kind} / ${os} joined the fabric — no new hardware required`);
   }
   fail(id) {
     const f = this.state.fleet.find(x => x.id === id); if (!f || f.status !== 'live') return;
-    const nm = `agent-${String(id).padStart(2, '0')}`;
+    const nm = `node-${String(id).padStart(2, '0')}`;
     const setS = (st) => { this.con.setStatus(id, st); this.setState(s => ({ fleet: s.fleet.map(x => x.id === id ? Object.assign({}, x, { status: st }) : x) })); };
     setS('failed'); this.pushLog(`${nm} stopped responding — failure detected`, '! ');
-    this.later(() => this.pushLog(`work redistributed across ${this.state.fleet.filter(x => x.status === 'live').length} live agents`), 800);
+    this.later(() => this.pushLog(`work redistributed across ${this.state.fleet.filter(x => x.status === 'live').length} live nodes`), 800);
     this.later(() => setS('recovering'), 1600);
     this.later(() => { setS('live'); this.pushLog(`${nm} recovered automatically — no manual intervention`, '✓ '); }, 2800);
   }

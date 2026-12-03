@@ -37,7 +37,7 @@
     os: ['Windows', 'Linux', 'Apple', 'Noob', 'Ubuntu', 'Rocky', 'Red Hat'],
     does: [
       { text: 'Distributes work across heterogeneous hardware.', tags: ['mixed'] },
-      { text: 'Detects and recovers from supported agent and node failures automatically, reducing the need for manual intervention.', tags: ['ai', 'science', 'onprem'] },
+      { text: 'Detects and recovers from supported node failures automatically, reducing the need for manual intervention.', tags: ['ai', 'science', 'onprem'] },
       { text: 'Runs on-premise. No cloud account, no egress fees, no vendor lock-in.', tags: ['onprem', 'sovereignty'] },
       { text: 'Coordinates heterogenous computing resources, including CPUs, GPUs, and compatible TPU/NPUs.', tags: ['mixed', 'ai'] },
       { text: 'Augments existing workloads rather than requiring a rewrite.', tags: ['legacy', 'analytics'] }

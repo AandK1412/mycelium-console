@@ -178,11 +178,12 @@ html{scroll-behavior:smooth}*{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:'Bricolage Grotesque',sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-decoration:none}a:hover{color:var(--fg)}
 input,textarea,button{font:inherit;color:inherit}
+@media (max-width:640px){[data-gates]{grid-template-columns:1fr!important;gap:12px!important}[data-gate]{flex-direction:row!important;align-items:center!important;text-align:left!important;gap:14px!important}[data-gate]>span:first-child{width:40px!important;height:40px!important;flex:none;font-size:15px!important}[data-gate-k]{width:86px;flex:none}[data-gate-line]{display:none}}
 </style>
 </helmet>
 <div style="min-height:100vh">
   <nav style="position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:14px clamp(20px,4vw,48px);background:var(--nav-bg);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)">
-    <div style="display:flex;gap:12px;align-items:baseline"><a href="#home" sc-camel-on-click="{{ goHome }}" style="color:var(--fg);font-weight:600;font-size:18px">TKT, Inc</a><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--faint)">/ hypha console</span></div>
+    <div style="display:flex;gap:12px;align-items:baseline"><a href="#home" sc-camel-on-click="{{ goHome }}" style="color:var(--fg);font-weight:600;font-size:18px">TKT, Inc</a><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--faint)">/ hypha</span></div>
     <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
     <div role="tablist" style="display:flex;gap:4px;flex-wrap:wrap">
       <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="7">
@@ -193,142 +194,226 @@ input,textarea,button{font:inherit;color:inherit}
     </div>
   </nav>
 
-  <div data-screen-label="home" style="display:{{ show.home }};animation:none">
-  <header id="top" style="position:relative;height:calc(100vh - 64px);min-height:600px;overflow:hidden;border-bottom:1px solid var(--line)">
+  <!-- ============ HOME ============ -->
+  <div data-screen-label="home" style="display:{{ show.home }}">
+  <header id="top" style="position:relative;height:calc(100vh - 64px);min-height:560px;overflow:hidden;border-bottom:1px solid var(--line)">
     <canvas data-net="hero" ref="{{ heroRef }}" style="position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;display:block"></canvas>
     <div style="position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:flex-end;gap:20px;padding:0 clamp(20px,4vw,48px) 64px">
-      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">Inspired by mushroom hyphae to optimize compute resources</div>
-      <h1 style="margin:0;font-size:clamp(52px,9vw,128px);line-height:.9;letter-spacing:-0.045em;font-weight:500;max-width:900px">Innovative Compute Harvesting</h1>
-      <p style="margin:0;font-size:clamp(18px,2vw,22px);color:var(--muted);max-width:520px">Leverage nature-inspired technology for scalable computing.</p>
+      <h1 style="margin:0;font-size:clamp(48px,8vw,112px);line-height:.92;letter-spacing:-0.045em;font-weight:500;max-width:980px">Your computers can do more, together.</h1>
+      <p style="margin:0;font-size:clamp(18px,2vw,22px);line-height:1.45;color:var(--fg-soft);max-width:520px">HYPHA joins the computers you already own into one, like fungus linking trees in a forest.</p>
       <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
-        <a href="#contact" sc-camel-on-click="{{ goContact }}" style="pointer-events:auto;background:var(--accent-bg);color:var(--on-accent);padding:14px 22px;border-radius:999px;font-weight:600" style-hover="background:var(--accent-bg-hover);color:var(--on-accent)">Get Started</a>
-        <a href="#console" sc-camel-on-click="{{ goConsole }}" style="pointer-events:auto;border:1px solid var(--accent);color:var(--accent);padding:13px 22px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:13px" style-hover="background:var(--accent-bg);color:var(--on-accent)">Open the console ↓</a>
-        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)">Click anywhere to connect a machine · {{ heroCount }} nodes</span>
+        <a href="#have" sc-camel-on-click="{{ goStory }}" style="pointer-events:auto;background:var(--accent-bg);color:var(--on-accent);padding:14px 22px;border-radius:999px;font-weight:600" style-hover="background:var(--accent-bg-hover);color:var(--on-accent)">See how it works →</a>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)">Click anywhere to add a computer</span>
       </div>
     </div>
   </header>
 
-  <section id="hypha" style="padding:120px clamp(20px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:64px;max-width:1320px;margin:0 auto">
-    <div style="display:flex;flex-direction:column;gap:20px">
-      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">hypha (n.) — the organism</div>
-      <h2 style="margin:0;font-size:clamp(32px,4vw,52px);font-weight:500;letter-spacing:-0.03em">What is a hypha?</h2>
-      <p style="margin:0;font-size:19px;line-height:1.6;color:var(--fg-soft);text-wrap:pretty">A hypha is a microscopic, thread-like cell that grows and connects with others to form mycelium—the vast, interconnected network underlying fungi. Throughout forests, these networks link fungi and plants, enabling the exchange of nutrients and information while strengthening the resilience of the ecosystem.</p>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:20px">
-      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">HYPHA (n.) — the engine</div>
-      <h2 style="margin:0;font-size:clamp(32px,4vw,52px);font-weight:500;letter-spacing:-0.03em">What is HYPHA?</h2>
-      <p style="margin:0;font-size:19px;line-height:1.6;color:var(--fg-soft);text-wrap:pretty">HYPHA is a lightweight execution layer that intertwines existing computing resources into a unified compute fabric—expanding processing capability without requiring new hardware and redefining access to high-performance computing and what becomes possible with it.</p>
+  <section style="padding:96px clamp(20px,4vw,48px);max-width:1320px;margin:0 auto">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px">
+      <sc-for list="{{ doors }}" as="d" hint-placeholder-count="4">
+        <button sc-camel-on-click="{{ d.onClick }}" style="cursor:pointer;text-align:left;border:1px solid var(--line-strong);background:var(--panel);padding:28px;display:flex;flex-direction:column;gap:12px;border-radius:4px;transition:all .2s" style-hover="border-color:var(--accent);background:var(--panel-hover)">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em">{{ d.kicker }}</span>
+          <span style="font-size:clamp(44px,5vw,64px);line-height:1;font-weight:500;letter-spacing:-0.04em;color:var(--accent);font-variant-numeric:tabular-nums">{{ d.fig }}</span>
+          <span style="font-size:17px;line-height:1.4;color:var(--fg-soft);flex:1">{{ d.text }}</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent)">{{ d.cta }} →</span>
+        </button>
+      </sc-for>
     </div>
   </section>
-
   </div>
-  <div data-screen-label="console" style="display:{{ show.console }};animation:none">
-  <section id="console" style="padding:96px clamp(20px,4vw,48px) 120px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:32px">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:end">
-      <div style="display:flex;flex-direction:column;gap:14px"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">01 / fabric console</span><h2 style="margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:500;letter-spacing:-0.03em;line-height:1.05">The Future of Distributed Computing with Nature-Inspired Tech</h2></div>
-      <p style="margin:0;font-size:17px;line-height:1.6;color:var(--fg-soft);text-wrap:pretty">Hypha turns existing compatible hardware — laptops, workstations, servers, mixed CPU and GPU fleets — into a single self-managing processing fabric. HYPHA runs alongside the systems already in place (COBOL, Pandas, Spark, Kubernetes, plain Python) and removes the execution friction that makes those systems expensive to scale. HYPHA optimizes resource distribution, leveraging existing resources and structures efficiently, and potentially reducing the need for additional hardware to meet your compute needs.</p>
+
+  <!-- ============ CHAPTER 1 · USE WHAT YOU HAVE ============ -->
+  <div data-screen-label="have" style="display:{{ show.have }}">
+  <section style="padding:96px clamp(20px,4vw,48px) 48px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:36px">
+    <div style="display:flex;flex-direction:column;gap:14px;max-width:820px">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">1 · Use what you have</span>
+      <h2 style="margin:0;font-size:clamp(34px,4.6vw,60px);font-weight:500;letter-spacing:-0.04em;line-height:1.02">You already own the computing power you need.</h2>
+      <p style="margin:0;font-size:19px;line-height:1.55;color:var(--fg-soft)">Most computers sit idle much of the day. HYPHA pools them into one. No new hardware needed.</p>
     </div>
 
-    <div style="border:1px solid var(--line-strong);background:var(--panel);display:flex;flex-wrap:wrap">
-      <div style="flex:1 1 280px;min-width:0;padding:24px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:24px">
-        <div style="display:flex;flex-direction:column;gap:10px">
-          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em">1 · Operating system</span>
-          <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <sc-for list="{{ osList }}" as="o" hint-placeholder-count="7">
-              <button sc-camel-on-click="{{ o.onClick }}" style="cursor:pointer;border:1px solid {{ o.border }};border-radius:999px;padding:6px 11px;font-family:'JetBrains Mono',monospace;font-size:12px;background:{{ o.bg }};color:{{ o.fg }}">{{ o.k }}</button>
-            </sc-for>
-          </div>
+    <div style="border:1px solid var(--line-strong);background:var(--panel);display:flex;flex-wrap:wrap;border-radius:4px">
+      <div style="flex:1 1 260px;min-width:0;padding:28px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:22px;justify-content:center">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em">Try it · add a computer</span>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <sc-for list="{{ kinds }}" as="k" hint-placeholder-count="4">
+            <button sc-camel-on-click="{{ k.onClick }}" style="cursor:pointer;border:1px solid var(--line);background:var(--bg);padding:14px 12px;text-align:left;font-size:15px;border-radius:3px" style-hover="border-color:var(--accent);color:var(--accent)">+ {{ k.k }}</button>
+          </sc-for>
         </div>
-        <div style="display:flex;flex-direction:column;gap:10px">
-          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em">2 · Add hardware you already own</span>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
-            <sc-for list="{{ kinds }}" as="k" hint-placeholder-count="5">
-              <button sc-camel-on-click="{{ k.onClick }}" style="cursor:pointer;border:1px solid var(--line);background:var(--bg);padding:10px;text-align:left;font-size:14px" style-hover="border-color:var(--accent);color:var(--accent)">+ {{ k.k }}</button>
-            </sc-for>
-          </div>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:10px">
-          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em">3 · Existing workload</span>
-          <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <sc-for list="{{ workloads }}" as="w" hint-placeholder-count="5">
-              <button sc-camel-on-click="{{ w.onClick }}" style="cursor:pointer;border:1px solid {{ w.border }};border-radius:999px;padding:6px 11px;font-family:'JetBrains Mono',monospace;font-size:12px;background:{{ w.bg }};color:{{ w.fg }}">{{ w.k }}</button>
-            </sc-for>
-          </div>
-          <span style="font-size:14px;line-height:1.5;color:var(--muted)">{{ workloadNote }}</span>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--faint);border-top:1px solid var(--line);padding-top:16px">
-          <span>cloud account · none</span><span>egress fees · none</span><span>vendor lock-in · none</span>
+        <div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:18px">
+          <span style="font-size:clamp(34px,3.6vw,48px);line-height:1;font-weight:500;letter-spacing:-0.03em;color:var(--accent);font-variant-numeric:tabular-nums">{{ fleetCount }} → 1</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)">{{ fleetCount }} computers working as one</span>
         </div>
       </div>
-
       <div style="flex:2 1 440px;min-width:0;display:flex;flex-direction:column">
-        <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:12px">
-          <span>unified fabric · <span style="color:var(--accent)">{{ liveCount }} of {{ fleetCount }} nodes live</span></span>
-          <span style="color:var(--muted)">click a node to simulate a failure</span>
+        <div style="position:relative;height:360px"><canvas data-net="console" ref="{{ consoleRef }}" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas></div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin:0 20px 20px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)">combined power</span>
+          <div style="display:flex;height:12px;gap:2px">
+            <sc-for list="{{ fleet }}" as="f" hint-placeholder-count="3">
+              <div style="flex-grow:{{ f.weight }};flex-basis:0;background:{{ f.seg }};border-radius:2px;transition:background .3s"></div>
+            </sc-for>
+          </div>
         </div>
-        <div style="position:relative;height:420px">
-          <canvas data-net="console" ref="{{ consoleRef }}" style="position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer"></canvas>
-        </div>
-        <div style="display:flex;height:10px;gap:2px;margin:0 20px">
-          <sc-for list="{{ fleet }}" as="f" hint-placeholder-count="4">
-            <div style="flex-grow:{{ f.weight }};flex-basis:0;background:{{ f.seg }};transition:background .3s"></div>
-          </sc-for>
-        </div>
-        <div style="margin:14px 20px 20px;background:var(--log-bg);border:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.7;padding:12px 14px;min-height:132px;display:flex;flex-direction:column">
-          <sc-for list="{{ log }}" as="l" hint-placeholder-count="4">
-            <div style="color:{{ l.color }}">{{ l.t }}</div>
-          </sc-for>
-        </div>
-      </div>
-    </div>
-
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)">
-      <div style="background:var(--bg);padding:32px;display:flex;flex-direction:column;gap:12px" style-hover="background:var(--panel-hover)">
-        <h3 style="margin:0;font-size:24px;font-weight:500">Biomimetic Design</h3>
-        <p style="margin:0;color:var(--muted);font-size:17px;line-height:1.5">Utilizing the structure of mushroom hyphae for efficient compute harvesting.</p>
-      </div>
-      <div style="background:var(--bg);padding:32px;display:flex;flex-direction:column;gap:12px" style-hover="background:var(--panel-hover)">
-        <h3 style="margin:0;font-size:24px;font-weight:500">Scalable Architecture</h3>
-        <p style="margin:0;color:var(--muted);font-size:17px;line-height:1.5">Designed to utilize what you have today and grow efficiently with your organizational compute needs.</p>
       </div>
     </div>
   </section>
 
+  <section style="padding:48px clamp(20px,4vw,48px) 96px;max-width:1320px;margin:0 auto">
+    <div style="border:1px solid var(--line-strong);background:var(--panel);padding:clamp(24px,3vw,40px);display:flex;flex-wrap:wrap;gap:40px;align-items:center;border-radius:4px">
+      <div style="flex:1 1 300px;display:flex;flex-direction:column;gap:12px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">Proof</span>
+        <h3 style="margin:0;font-size:clamp(26px,3vw,38px);font-weight:500;letter-spacing:-0.03em;line-height:1.1">Too big for either card. Not for both.</h3>
+        <p style="margin:0;font-size:17px;line-height:1.55;color:var(--fg-soft)">A large AI model needed 55 GB of memory. HYPHA ran it across two graphics cards at once.</p>
+      </div>
+      <div style="flex:1.4 1 360px;display:flex;flex-direction:column;gap:14px">
+        <sc-for list="{{ memBars }}" as="b" hint-placeholder-count="4">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;justify-content:space-between;gap:12px;font-family:'JetBrains Mono',monospace;font-size:12px"><span>{{ b.label }}</span><span style="color:{{ b.vcolor }}">{{ b.v }}</span></div>
+            <div style="height:14px;background:var(--track);border-radius:999px;overflow:hidden"><div style="height:14px;width:{{ b.w }};background:{{ b.color }};border-radius:999px"></div></div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
   </div>
-  <div data-screen-label="vision" style="display:{{ show.vision }};animation:none">
-  <section id="vision" style="padding:96px clamp(20px,4vw,48px) 72px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:28px">
-    <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">The HYPHA Vision — HYPHA Distributed Compute for the Real World</div>
-    <p style="margin:0;font-size:clamp(34px,5vw,68px);line-height:1.02;letter-spacing:-0.035em;font-weight:500;text-wrap:balance">A world where compute is abundant, democratized, and accessible to everyone.</p>
-    <div style="display:flex;flex-wrap:wrap;gap:56px;align-items:center;margin-top:20px">
-      <div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:28px">
-    <p style="margin:0;font-size:19px;line-height:1.6;color:var(--fg-soft);text-wrap:pretty">HYPHA is building a distributed compute fabric from the hardware the world already owns—connecting existing processors, systems, and devices so their available resources can work together. By breaking down the barriers between hardware, operating systems, and locations, HYPHA transforms computing resources into accessible shared capacity, creating a path toward a more open, resilient, and sovereign compute future.</p>
-        <button sc-camel-on-click="{{ toggleBarriers }}" style="align-self:flex-start;cursor:pointer;border:1px solid var(--accent);border-radius:999px;background:{{ barrierBtnBg }};color:{{ barrierBtnFg }};padding:12px 20px;font-family:'JetBrains Mono',monospace;font-size:12px;transition:all .25s" style-hover="background:var(--accent-bg);color:var(--on-accent)">{{ barrierBtn }}</button>
+
+  <!-- ============ CHAPTER 2 · SELF-HEALING ============ -->
+  <div data-screen-label="heal" style="display:{{ show.heal }}">
+  <section style="padding:96px clamp(20px,4vw,48px) 48px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:36px">
+    <div style="display:flex;flex-direction:column;gap:14px;max-width:820px">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">2 · It heals itself</span>
+      <h2 style="margin:0;font-size:clamp(34px,4.6vw,60px);font-weight:500;letter-spacing:-0.04em;line-height:1.02">When a computer fails, the work doesn't.</h2>
+      <p style="margin:0;font-size:19px;line-height:1.55;color:var(--fg-soft)">HYPHA moves the work to a healthy computer, automatically. Nothing is lost.</p>
+    </div>
+
+    <div style="border:1px solid var(--line-strong);background:var(--panel);display:flex;flex-wrap:wrap;border-radius:4px">
+      <div style="flex:3 1 460px;min-width:0;display:flex;flex-direction:column;border-right:1px solid var(--line)">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:12px">
+          <span style="color:{{ healthColor }}">{{ healthyCount }} of 6 healthy</span>
+          <button sc-camel-on-click="{{ unplug }}" style="cursor:pointer;border:1px solid var(--warn);background:transparent;color:var(--warn);border-radius:999px;padding:8px 14px;font-family:'JetBrains Mono',monospace;font-size:12px" style-hover="background:var(--warn);color:var(--bg)">⏻ Unplug one</button>
+        </div>
+        <div style="position:relative;height:360px"><canvas data-net="heal" ref="{{ healRef }}" style="position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer"></canvas></div>
+        <div style="display:flex;flex-direction:column;gap:8px;padding:0 20px 20px">
+          <div style="display:flex;justify-content:space-between;gap:12px;font-family:'JetBrains Mono',monospace;font-size:12px"><span style="color:var(--muted)">job progress</span><span style="color:var(--accent)">{{ jobLabel }}</span></div>
+          <div style="height:12px;background:var(--track);border-radius:999px;overflow:hidden"><div style="height:12px;width:{{ jobW }};background:var(--accent);border-radius:999px;transition:width .12s linear"></div></div>
+        </div>
       </div>
-      <div style="flex:1 1 420px;min-width:0;border:1px solid var(--line-strong);background:var(--panel);border-radius:4px;display:flex;flex-direction:column">
-        <div style="position:relative;height:360px"><canvas data-net="vision" ref="{{ visionRef }}" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas></div>
-        <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)"><span>{{ barrierState }}</span><span style="color:var(--accent)">{{ barrierCount }}</span></div>
+      <div style="flex:1 1 240px;min-width:0;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:6px">
+        <sc-for list="{{ healSteps }}" as="s" hint-placeholder-count="4">
+          <div style="display:grid;grid-template-columns:28px 1fr;gap:12px;padding:14px 12px;border-radius:4px;background:{{ s.bg }};transition:background .3s,opacity .3s;opacity:{{ s.op }}">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:{{ s.numColor }};padding-top:4px">{{ s.n }}</span>
+            <span style="font-size:18px;line-height:1.35;color:{{ s.color }}">{{ s.k }}</span>
+          </div>
+        </sc-for>
       </div>
     </div>
   </section>
 
-  <section id="does" style="padding:24px clamp(20px,4vw,48px) 72px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
-    <h2 style="margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:500;letter-spacing:-0.03em">What HYPHA Does</h2>
-    <div style="display:flex;flex-direction:column;border-top:1px solid var(--line)">
-      <sc-for list="{{ does }}" as="d" hint-placeholder-count="5">
-        <div style="display:grid;grid-template-columns:64px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid var(--line);color:var(--muted);transition:color .2s,padding .2s" style-hover="color:var(--fg);padding-left:12px">
-          <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);padding-top:6px">{{ d.n }}</span>
-          <span style="font-size:clamp(19px,2vw,24px);line-height:1.35">{{ d.text }}</span>
+  <section style="padding:48px clamp(20px,4vw,48px) 96px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
+    <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">Proof · a 59-hour test</span>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)">
+      <sc-for list="{{ marathon }}" as="c" hint-placeholder-count="3">
+        <div style="background:var(--bg);padding:30px;display:flex;flex-direction:column;gap:8px"><span style="font-size:clamp(48px,6vw,80px);line-height:1;font-weight:500;letter-spacing:-0.04em;font-variant-numeric:tabular-nums;color:var(--accent)">{{ c.v }}</span><span style="font-size:17px;color:var(--fg-soft)">{{ c.label }}</span></div>
+      </sc-for>
+    </div>
+  </section>
+  </div>
+
+  <!-- ============ CHAPTER 3 · EVERYDAY JOBS ============ -->
+  <div data-screen-label="jobs" style="display:{{ show.jobs }}">
+  <section style="padding:96px clamp(20px,4vw,48px);max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:36px">
+    <div style="display:flex;flex-direction:column;gap:14px;max-width:820px">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">3 · Everyday jobs</span>
+      <h2 style="margin:0;font-size:clamp(34px,4.6vw,60px);font-weight:500;letter-spacing:-0.04em;line-height:1.02">Big jobs, finished sooner.</h2>
+      <p style="margin:0;font-size:19px;line-height:1.55;color:var(--fg-soft)">It works with the software you already use. Pick a job:</p>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;border:1px solid var(--line-strong);background:var(--panel);border-radius:4px">
+      <div style="flex:1 1 260px;min-width:0;display:flex;flex-direction:column;border-right:1px solid var(--line)">
+        <sc-for list="{{ jobs }}" as="j" hint-placeholder-count="4">
+          <button sc-camel-on-click="{{ j.onClick }}" style="cursor:pointer;border:0;border-bottom:1px solid var(--line);padding:20px;text-align:left;display:flex;gap:14px;align-items:center;background:{{ j.bg }};color:{{ j.fg }}" style-hover="color:var(--accent)"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;width:24px;color:var(--accent)" aria-hidden="true">{{ j.n }}</span><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:17px;font-weight:500">{{ j.k }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)">{{ j.who }}</span></span></button>
+        </sc-for>
+      </div>
+      <div style="flex:2 1 420px;min-width:0;padding:clamp(24px,3.4vw,44px);display:flex;flex-direction:column;justify-content:center;gap:24px">
+        <h3 style="margin:0;font-size:clamp(26px,3vw,38px);font-weight:500;letter-spacing:-0.03em;line-height:1.1">{{ job.headline }}</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:20px 24px">
+          <sc-for list="{{ jobCounters }}" as="c" hint-placeholder-count="2">
+            <div style="display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line-strong);padding-top:10px;min-width:0"><span style="font-size:clamp(30px,3.4vw,46px);line-height:1.05;font-weight:500;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;color:var(--accent);overflow-wrap:anywhere">{{ c.v }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)">{{ c.label }}</span></div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <!-- ============ CHAPTER 4 · SECURITY ============ -->
+  <div data-screen-label="security" style="display:{{ show.security }}">
+  <section style="padding:96px clamp(20px,4vw,48px) 48px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:36px">
+    <div style="display:flex;flex-direction:column;gap:14px;max-width:820px">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">4 · Safe by design</span>
+      <h2 style="margin:0;font-size:clamp(34px,4.6vw,60px);font-weight:500;letter-spacing:-0.04em;line-height:1.02">Being plugged in isn't enough.</h2>
+      <p style="margin:0;font-size:19px;line-height:1.55;color:var(--fg-soft)">Every computer must pass five checks before it gets any work.</p>
+    </div>
+
+    <div style="border:1px solid var(--line-strong);background:var(--panel);border-radius:4px;padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:28px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-right:6px">Who's asking?</span>
+        <sc-for list="{{ scens }}" as="s" hint-placeholder-count="3">
+          <button sc-camel-on-click="{{ s.onClick }}" style="cursor:pointer;border:1px solid {{ s.border }};border-radius:999px;padding:9px 14px;font-size:14px;background:{{ s.bg }};color:{{ s.fg }}">{{ s.k }}</button>
+        </sc-for>
+      </div>
+      <div style="position:relative">
+        <div data-gate-line style="position:absolute;left:10%;right:10%;top:27px;height:2px;background:var(--line-strong)"></div>
+        <div data-gate-line style="position:absolute;left:10%;top:27px;height:2px;width:{{ gateLine }};background:{{ gateLineColor }};transition:width .45s ease"></div>
+        <div data-gates style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;position:relative">
+          <sc-for list="{{ gates }}" as="g" hint-placeholder-count="5">
+            <div data-gate style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;min-width:0">
+              <span style="width:56px;height:56px;border-radius:50%;border:2px solid {{ g.ring }};background:{{ g.fill }};color:{{ g.mark }};display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:18px;transition:all .3s">{{ g.sym }}</span>
+              <span data-gate-k style="font-size:clamp(14px,1.5vw,18px);font-weight:500;color:{{ g.color }}">{{ g.k }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px;min-height:52px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;padding:6px 12px;border-radius:999px;background:{{ verdictBg }};color:{{ verdictFg }}">{{ verdictTag }}</span>
+        <span style="font-size:17px;line-height:1.5;color:var(--fg-soft)">{{ verdict }}</span>
+      </div>
+      <span style="font-size:13px;color:var(--faint);margin-top:-12px">Example scenarios, to show how the checks work.</span>
+    </div>
+  </section>
+
+  <section style="padding:48px clamp(20px,4vw,48px) 96px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
+    <h2 style="margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:500;letter-spacing:-0.03em;line-height:1.08">Your data stays with you.</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)">
+      <sc-for list="{{ keeps }}" as="v" hint-placeholder-count="3">
+        <div style="background:var(--bg);padding:30px;display:flex;flex-direction:column;gap:10px">
+          <span style="font-size:clamp(34px,3.6vw,48px);line-height:1;font-weight:500;letter-spacing:-0.03em;color:var(--accent)">{{ v.fig }}</span>
+          <span style="font-size:18px;line-height:1.4;color:var(--fg-soft)">{{ v.k }}</span>
         </div>
       </sc-for>
     </div>
   </section>
-
   </div>
-  <div data-screen-label="results" style="display:{{ show.results }};animation:none">
-  <section id="results" style="padding:96px clamp(20px,4vw,48px) 120px;background:var(--accent-bg);color:var(--on-accent);min-height:calc(100vh - 64px)">
+
+  <!-- ============ KNOW MORE ============ -->
+  <div data-screen-label="more" style="display:{{ show.more }}">
+  <section style="padding:96px clamp(20px,4vw,48px) 56px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
+    <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">For the technical reader</span>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:end">
+      <h2 style="margin:0;font-size:clamp(40px,6vw,80px);font-weight:500;letter-spacing:-0.045em;line-height:.98">Know more</h2>
+      <p style="margin:0;font-size:19px;line-height:1.6;color:var(--fg-soft)">The verified benchmarks, white papers and architecture behind the story.</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <sc-for list="{{ jumps }}" as="j" hint-placeholder-count="3">
+        <button sc-camel-on-click="{{ j.onClick }}" style="cursor:pointer;border:1px solid var(--line-strong);background:transparent;border-radius:999px;padding:10px 16px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--fg-soft)" style-hover="border-color:var(--accent);color:var(--accent)">{{ j.k }} ↓</button>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="results" style="scroll-margin-top:70px;padding:80px clamp(20px,4vw,48px) 96px;background:var(--accent-bg);color:var(--on-accent)">
     <div style="max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:32px">
       <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
-        <div style="display:flex;flex-direction:column;gap:10px"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase">02 / benchmark replay</span><h2 style="margin:0;font-size:clamp(36px,5vw,64px);font-weight:500;letter-spacing:-0.04em">Verified Results</h2></div>
+        <div style="display:flex;flex-direction:column;gap:10px"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase">01 / benchmark replay</span><h2 style="margin:0;font-size:clamp(36px,5vw,64px);font-weight:500;letter-spacing:-0.04em">Verified Results</h2></div>
         <span style="font-family:'JetBrains Mono',monospace;font-size:12px">Pick a run, then replay it</span>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -362,9 +447,41 @@ input,textarea,button{font:inherit;color:inherit}
     </div>
   </section>
 
-  </div>
-  <div data-screen-label="vision2" style="display:{{ show.vision2 }};animation:none">
-  <section id="why" style="padding:24px clamp(20px,4vw,48px) 96px;max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:64px">
+  <section id="papers" style="scroll-margin-top:70px;padding:96px clamp(20px,4vw,48px) 72px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:32px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:end">
+      <div style="display:flex;flex-direction:column;gap:14px"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">02 / white papers</span><h2 style="margin:0;font-size:clamp(36px,5vw,64px);font-weight:500;letter-spacing:-0.04em">White Papers</h2></div>
+      <p style="margin:0;font-size:19px;line-height:1.55;color:var(--fg-soft)">A practical, low cost path to distributed autonomy. Read one of the White Papers below to learn more about HYPHA.</p>
+    </div>
+    <div style="border:1px solid var(--line-strong);background:var(--panel);display:flex;flex-wrap:wrap">
+      <div style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;border-right:1px solid var(--line)">
+        <sc-for list="{{ papers }}" as="p" hint-placeholder-count="7">
+          <button sc-camel-on-click="{{ p.onClick }}" style="cursor:pointer;border:0;border-bottom:1px solid var(--line);padding:16px 20px;text-align:left;display:flex;gap:14px;font-size:15px;line-height:1.35;background:{{ p.bg }};color:{{ p.fg }}" style-hover="color:var(--accent)"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;padding-top:3px">{{ p.file }}</span><span>{{ p.title }}</span></button>
+        </sc-for>
+      </div>
+      <div style="flex:2 1 420px;min-width:0;padding:clamp(24px,3.4vw,44px);display:flex;flex-direction:column;gap:16px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--faint)">{{ paper.file }}</span>
+        <h3 style="margin:0;font-size:clamp(24px,2.6vw,34px);font-weight:500;letter-spacing:-0.02em">{{ paper.title }}</h3>
+        <span style="font-size:16px;color:var(--accent)">{{ paper.sub }}</span>
+        <p style="margin:0;font-size:17px;line-height:1.65;color:var(--fg-soft)"><strong style="color:var(--fg)">Summary:</strong> {{ paper.summary }}</p>
+        <a href="{{ paper.url }}" target="_blank" style="align-self:flex-start;border:1px solid var(--accent);border-radius:999px;padding:10px 18px;font-family:'JetBrains Mono',monospace;font-size:12px" style-hover="background:var(--accent-bg);color:var(--on-accent)">Read the white paper (PDF) ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" style="scroll-margin-top:70px;padding:24px clamp(20px,4vw,48px) 56px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
+    <div style="display:flex;flex-direction:column;gap:14px"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">03 / how it works</span><h2 style="margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:500;letter-spacing:-0.03em">What HYPHA Does</h2></div>
+    <p style="margin:0;font-size:18px;line-height:1.6;color:var(--fg-soft);max-width:860px">HYPHA is a lightweight execution layer that intertwines existing computing resources into a unified compute fabric. It runs alongside the systems already in place (COBOL, Pandas, Spark, Kubernetes, plain Python) and removes the execution friction that makes those systems expensive to scale.</p>
+    <div style="display:flex;flex-direction:column;border-top:1px solid var(--line)">
+      <sc-for list="{{ does }}" as="d" hint-placeholder-count="5">
+        <div style="display:grid;grid-template-columns:64px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid var(--line);color:var(--muted);transition:color .2s,padding .2s" style-hover="color:var(--fg);padding-left:12px">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);padding-top:6px">{{ d.n }}</span>
+          <span style="font-size:clamp(19px,2vw,24px);line-height:1.35">{{ d.text }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="padding:24px clamp(20px,4vw,48px) 72px;max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:64px">
     <div style="display:flex;flex-direction:column;gap:24px">
       <h2 style="margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:500;letter-spacing:-0.03em">Why HYPHA Matters</h2>
       <sc-for list="{{ why }}" as="w" hint-placeholder-count="3">
@@ -374,7 +491,7 @@ input,textarea,button{font:inherit;color:inherit}
     <p style="margin:0;font-size:clamp(26px,3vw,38px);line-height:1.2;letter-spacing:-0.02em;font-weight:500;align-self:center;text-wrap:pretty">HYPHA helps organizations get more from the compute resources they already have by removing traditional hardware and operating system boundaries.</p>
   </section>
 
-  <section id="pillars" style="padding:0 0 120px;margin:0 max(clamp(20px,4vw,48px), calc((100% - 1224px) / 2));display:flex;flex-direction:column;border-top:1px solid var(--line)">
+  <section style="padding:0 0 96px;margin:0 max(clamp(20px,4vw,48px), calc((100% - 1224px) / 2));display:flex;flex-direction:column;border-top:1px solid var(--line)">
     <sc-for list="{{ pillars }}" as="p" hint-placeholder-count="5">
       <div sc-camel-on-click="{{ p.onClick }}" sc-camel-on-mouse-enter="{{ p.onClick }}" style="cursor:pointer;border-bottom:1px solid var(--line);padding:28px 0;display:grid;grid-template-columns:64px 1fr;gap:16px">
         <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:{{ p.numColor }};padding-top:12px">{{ p.n }}</span>
@@ -394,64 +511,35 @@ input,textarea,button{font:inherit;color:inherit}
       </div>
     </sc-for>
   </section>
-
   </div>
-  <div data-screen-label="papers" style="display:{{ show.papers }};animation:none">
-  <section id="papers" style="padding:96px clamp(20px,4vw,48px) 120px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:32px">
+
+  <!-- ============ ABOUT & CONTACT ============ -->
+  <div data-screen-label="contact" style="display:{{ show.contact }}">
+  <section style="padding:96px clamp(20px,4vw,48px) 56px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:end">
-      <div style="display:flex;flex-direction:column;gap:14px"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">03 / white papers</span><h2 style="margin:0;font-size:clamp(36px,5vw,64px);font-weight:500;letter-spacing:-0.04em">HYPHA</h2></div>
-      <p style="margin:0;font-size:19px;line-height:1.55;color:var(--fg-soft)">A practical, low cost path to distributed autonomy. Request to read one of the White Papers below to learn more about HYPHA.</p>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">About TKT, Inc.</span>
+        <h2 style="margin:0;font-size:clamp(40px,6vw,80px);font-weight:500;letter-spacing:-0.045em;line-height:.98">Inspired by Nature</h2>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <p style="margin:0;font-size:22px;line-height:1.4">A world where compute is abundant, democratized and accessible to everyone.</p>
+      </div>
     </div>
-    <div style="border:1px solid var(--line-strong);background:var(--panel);display:flex;flex-wrap:wrap">
-      <div style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;border-right:1px solid var(--line)">
-        <sc-for list="{{ papers }}" as="p" hint-placeholder-count="7">
-          <button sc-camel-on-click="{{ p.onClick }}" style="cursor:pointer;border:0;border-bottom:1px solid var(--line);padding:16px 20px;text-align:left;display:flex;gap:14px;font-size:15px;line-height:1.35;background:{{ p.bg }};color:{{ p.fg }}" style-hover="color:var(--accent)"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;padding-top:3px">{{ p.file }}</span><span>{{ p.title }}</span></button>
-        </sc-for>
-      </div>
-      <div style="flex:2 1 420px;min-width:0;padding:clamp(24px,3.4vw,44px);display:flex;flex-direction:column;gap:16px">
-        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--faint)">{{ paper.file }}</span>
-        <h3 style="margin:0;font-size:clamp(24px,2.6vw,34px);font-weight:500;letter-spacing:-0.02em">{{ paper.title }}</h3>
-        <span style="font-size:16px;color:var(--accent)">{{ paper.sub }}</span>
-        <p style="margin:0;font-size:17px;line-height:1.65;color:var(--fg-soft)"><strong style="color:var(--fg)">Summary:</strong> {{ paper.summary }}</p>
-        <a href="{{ paper.url }}" target="_blank" style="align-self:flex-start;border:1px solid var(--accent);border-radius:999px;padding:10px 18px;font-family:'JetBrains Mono',monospace;font-size:12px" style-hover="background:var(--accent-bg);color:var(--on-accent)">Read the white paper (PDF) ↗</a>
-      </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)">
+      <sc-for list="{{ values }}" as="v" hint-placeholder-count="3">
+        <div style="background:var(--bg);padding:30px;display:flex;flex-direction:column;gap:12px;min-height:170px" style-hover="background:var(--accent-bg);color:var(--on-accent)">
+          <h3 style="margin:0;font-size:24px;font-weight:500">{{ v.k }}</h3>
+          <p style="margin:0;font-size:17px;line-height:1.5">{{ v.body }}</p>
+        </div>
+      </sc-for>
     </div>
   </section>
 
-  </div>
-  <div data-screen-label="about" style="display:{{ show.about }};animation:none">
-  <section id="about" style="padding:96px clamp(20px,4vw,48px) 120px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:56px">
-    <div style="display:flex;flex-direction:column;gap:20px;max-width:900px">
-      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">About TKT, Inc.</div>
-      <h2 style="margin:0;font-size:clamp(44px,7vw,96px);font-weight:500;letter-spacing:-0.045em;line-height:.95">Inspired by Nature</h2>
-      <p style="margin:0;font-size:22px;line-height:1.45">A world where compute is abundant, democratized and accessible to everyone.</p>
-      <p style="margin:0;font-size:19px;line-height:1.55;color:var(--fg-soft)">HYPHA is redefining who gets access to high-performance computing-and what becomes possible because of it.</p>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:24px">
-      <h3 style="margin:0;font-size:clamp(24px,2.6vw,34px);font-weight:500;letter-spacing:-0.02em">The Values Shaping TKT’s Mission</h3>
-      <p style="margin:0;font-size:18px;line-height:1.55;color:var(--fg-soft);max-width:760px">At TKT, Inc, our guiding values emphasize innovation drawn from natural principles and delivering scalable technology that empowers our clients.</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)">
-        <sc-for list="{{ values }}" as="v" hint-placeholder-count="3">
-          <div style="background:var(--bg);padding:32px;display:flex;flex-direction:column;gap:12px;min-height:200px" style-hover="background:var(--accent-bg);color:var(--on-accent)">
-            <h4 style="margin:0;font-size:26px;font-weight:500">{{ v.k }}</h4>
-            <p style="margin:0;font-size:17px;line-height:1.5">{{ v.body }}</p>
-          </div>
-        </sc-for>
-      </div>
-    </div>
-  </section>
-
-  </div>
-  <div data-screen-label="contact" style="display:{{ show.contact }};animation:none">
-  <section id="contact" style="padding:96px clamp(20px,4vw,48px) 80px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:72px">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px">
-      <div style="display:flex;flex-direction:column;gap:12px"><h3 style="margin:0;font-size:24px;font-weight:500">Experience HYPHA with TKT, Inc</h3><p style="margin:0;color:var(--muted);font-size:17px;line-height:1.5">Leverage TKT, Inc’s innovative compute harvesting program to scale your distributed resources efficiently. Discover the new future of computing today.</p></div>
-      <div style="display:flex;flex-direction:column;gap:12px"><h3 style="margin:0;font-size:24px;font-weight:500">Discover HYPHA</h3><p style="margin:0;color:var(--muted);font-size:17px;line-height:1.5">Engage with our experts to understand the power of our technology. See how we are creating the future of distributed computing.</p></div>
-      <div style="display:flex;flex-direction:column;gap:12px"><h3 style="margin:0;font-size:24px;font-weight:500">Explore How HYPHA Can Transform Your Compute Power</h3><p style="margin:0;color:var(--muted);font-size:17px;line-height:1.5">Connect with us to discover custom compute harvesting solutions designed for your operational growth.</p></div>
-    </div>
+  <section id="contact" style="padding:56px clamp(20px,4vw,48px) 80px;max-width:1320px;margin:0 auto">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:64px">
       <div style="display:flex;flex-direction:column;gap:28px">
-        <h2 style="margin:0;font-size:clamp(30px,3.6vw,48px);font-weight:500;letter-spacing:-0.03em;line-height:1.05">Reach out for consultations, partnerships, or support with our services.</h2>
+        <h2 style="margin:0;font-size:clamp(30px,3.6vw,48px);font-weight:500;letter-spacing:-0.03em;line-height:1.05">See what your own machines could do.</h2>
+        <p style="margin:0;font-size:18px;line-height:1.55;color:var(--fg-soft)">Reach out for consultations, partnerships, or support. Tell us about the jobs you wait on — we'll show you how HYPHA could help.</p>
         <div style="display:flex;flex-direction:column;gap:14px;font-size:18px">
           <div style="display:flex;gap:16px"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);width:96px;padding-top:4px">TELEPHONE</span><a href="tel:+18049642629">1 (804) 964-2629</a></div>
           <div style="display:flex;gap:16px"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);width:96px;padding-top:4px">E-MAIL</span><a href="mailto:info@tktconnect.net">info@tktconnect.net</a></div>
@@ -473,11 +561,11 @@ input,textarea,button{font:inherit;color:inherit}
       </sc-if>
     </div>
   </section>
-
   </div>
-  <div style="max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,48px) 48px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
+
+  <div style="max-width:1320px;margin:0 auto;padding:8px clamp(20px,4vw,48px) 48px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
     <button sc-camel-on-click="{{ goPrev }}" style="cursor:pointer;visibility:{{ prevVis }};border:1px solid var(--line-strong);background:transparent;border-radius:999px;padding:12px 20px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)" style-hover="border-color:var(--accent);color:var(--accent)">← {{ prevLabel }}</button>
-    <button sc-camel-on-click="{{ goNext }}" style="cursor:pointer;visibility:{{ nextVis }};border:0;background:var(--accent-bg);border-radius:999px;padding:12px 22px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--on-accent)" style-hover="background:var(--accent-bg-hover)">Next: {{ nextLabel }} →</button>
+    <button sc-camel-on-click="{{ goNext }}" style="cursor:pointer;visibility:{{ nextVis }};border:0;background:var(--accent-bg);border-radius:999px;padding:14px 24px;font-size:16px;font-weight:600;color:var(--on-accent);display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right" style-hover="background:var(--accent-bg-hover)"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:.08em;opacity:.7">Next · {{ nextLabel }}</span><span>{{ nextPrompt }} →</span></button>
   </div>
   <footer style="padding:28px clamp(20px,4vw,48px);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)">
     <span>©Copyright. All rights reserved. Patent Pending.</span>
@@ -487,15 +575,65 @@ input,textarea,button{font:inherit;color:inherit}
 </x-dc>
 <script type="text/x-dc" data-dc-script="">
 class Component extends DCLogic {
-  TABS = [['home', 'Home'], ['console', 'Console'], ['vision', 'The HYPHA Vision'], ['results', 'Verified Results'], ['papers', 'White Papers'], ['about', 'About TKT, Inc.'], ['contact', 'Contact']];
-  state = { theme: window.HYPHA_THEME ? window.HYPHA_THEME.get() : 'dark', barriersOpen: false, tab: 'home', heroCount: 0, os: 'Linux', workload: 'COBOL', fleet: [], log: [], bench: 0, t: 1, paper: 0, pillar: 0,
+  // [key, nav label, prompt shown on the "next" button that leads away from this tab]
+  TABS = [
+    ['home', 'Home', 'Start here'],
+    ['have', 'Use what you have', 'What happens when a machine breaks?'],
+    ['heal', 'Self-healing', 'What can it do for my work?'],
+    ['jobs', 'Everyday jobs', 'Is it safe?'],
+    ['security', 'Security', 'Want the technical detail?'],
+    ['more', 'Know more', 'Talk to us'],
+    ['contact', 'About & contact', '']
+  ];
+  OLD = { console: 'have', vision: 'have', results: 'more', papers: 'more', about: 'contact' };
+  state = { theme: window.HYPHA_THEME ? window.HYPHA_THEME.get() : 'dark', barriersOpen: false, tab: 'home', heroCount: 0, fleet: [], log: [], bench: 0, t: 1, paper: 0, pillar: 0,
+    healStep: 0, healTick: 0, jobP: 0, jobDone: false, job: 0, scen: 0, gateAt: 0,
     form: { name: '', email: '', message: '', consent: false }, errors: { name: '', email: '', message: '', consent: '' }, sent: false, tried: false };
   heroRef = (el) => { if (el) this._heroEl = el; };
   consoleRef = (el) => { if (el) this._conEl = el; };
   visionRef = (el) => { if (el) this._visEl = el; };
+  healRef = (el) => { if (el) this._healEl = el; };
   setBarriers(open) { this.setState({ barriersOpen: open }); (this.crossEdges || []).forEach(e => { e.hide = !open; }); }
   nextId = 1;
-  weights = { 'Laptop': 1, 'Workstation': 2, 'Server': 3, 'GPU node': 4, 'TPU/NPU': 2 };
+  weights = { 'Laptop': 1, 'Desktop': 2, 'Server': 3, 'Graphics card': 4 };
+  kindNotes = { 'Laptop': 'everyday machine', 'Desktop': 'workstation', 'Server': 'closet or rack', 'Graphics card': 'accelerator' };
+  osPool = ['Windows', 'Linux', 'Ubuntu', 'Red Hat', 'Rocky', 'Apple'];
+
+  doorData = [
+    { kicker: 'Use what you have', fig: '2 → 1', text: 'graphics cards, too small alone, ran one big AI model together.', cta: 'See how', tab: 'have' },
+    { kicker: 'Self-healing', fig: '0', text: 'crashes in 59 hours non-stop.', cta: 'Watch it heal', tab: 'heal' },
+    { kicker: 'Everyday jobs', fig: '56 s', text: 'to process 100 million records on two ordinary computers.', cta: 'Pick a job', tab: 'jobs' },
+    { kicker: 'Security', fig: '5', text: 'checks before any computer gets work.', cta: 'Try it', tab: 'security' }
+  ];
+  healData = [
+    ['Every computer checks in', ''],
+    ['One goes quiet', ''],
+    ['Its work moves to a healthy one', ''],
+    ['The job finishes. Nothing lost.', '']
+  ];
+  jobsData = [
+    { k: 'Old record systems', who: 'Banks · insurers · government', headline: '100 million old-format records in under a minute.',
+      counters: [{ label: 'records', to: 100, suf: ' million' }, { label: 'seconds', to: 55.9, d: 1 }] },
+    { k: 'Big spreadsheets', who: 'Finance · operations', headline: '9.5 million rows in under 2 seconds.',
+      counters: [{ label: 'rows', to: 9.5, d: 1, suf: ' million' }, { label: 'seconds', to: 2, pre: '< ' }] },
+    { k: 'Piles of documents', who: 'Legal · research', headline: 'Over a million court opinions, cleaned and sorted.',
+      counters: [{ label: 'court opinions', to: 1010062 }, { label: 'computers', to: 2 }] },
+    { k: 'Private AI', who: 'Any team with private data', headline: 'A large AI model on your own hardware. No cloud.',
+      counters: [{ label: 'graphics cards', to: 2 }, { label: 'cloud accounts', to: 0 }] }
+  ];
+  gateData = [
+    ['Reach', ''], ['Identity', ''], ['Permission', ''], ['Ability', ''], ['Role', '']
+  ];
+  scenData = [
+    { k: 'A trusted office PC', stop: -1, kind: 'ok', tag: 'Accepted', text: 'Passes all five checks, so it gets work.' },
+    { k: 'An unknown device on the Wi-Fi', stop: 1, kind: 'no', tag: 'Turned away', text: 'It can’t prove who it is.' },
+    { k: 'A laptop offered heavy work', stop: 3, kind: 'redirect', tag: 'Sent elsewhere', text: 'Trusted, but not powerful enough, so the work goes to a computer that is.' }
+  ];
+  keepData = [
+    { fig: 'No cloud', k: 'Runs in your own building.' },
+    { fig: 'Offline', k: 'Works even without internet.' },
+    { fig: 'You', k: 'decide where your data goes.' }
+  ];
   benches = [
     { k: 'Mainframe-style batch', source: 'Verified result', text: '100-million-record COBOL-style fixed-width batch workload completed in 55.9 seconds on two commodity CPU systems under documented test conditions.',
       counters: [{ label: 'records', to: 100000000 }, { label: 'seconds', to: 55.9, d: 1 }, { label: 'commodity CPU systems', to: 2 }] },
@@ -590,25 +728,29 @@ class Component extends DCLogic {
     if (!this.TABS.some(t => t[0] === k)) return;
     this.setState({ tab: k }); window.scrollTo(0, 0);
     try { history.replaceState(null, '', '#' + k); } catch (err) {}
-    if (k === 'results') this.replay();
-    if (k === 'vision') { this.setBarriers(false); this.later(() => this.state.tab === 'vision' && this.setBarriers(true), 1400); }
+    this.onEnter(k);
+  }
+  onEnter(k) {
+    if (k === 'have' || k === 'heal' || k === 'jobs' || k === 'more') this.replay();
+    if (k === 'security') this.runGates();
   }
   componentDidMount() {
-    const h = (location.hash || '').slice(1); if (this.TABS.some(t => t[0] === h)) this.setState({ tab: h });
+    let h = (location.hash || '').slice(1); h = this.OLD[h] || h;
     if (!window.HYPHA_DATA) this._w = setInterval(() => { if (window.HYPHA_DATA) { clearInterval(this._w); this.forceUpdate(); } }, 50);
-    const kinds = ['laptop', 'workstation', 'server', 'GPU', 'CPU', 'NPU', 'TPU'];
+    const kinds = ['laptop', 'desktop', 'server', 'GPU', 'CPU', 'NPU', 'TPU'];
     this.hero = this.makeNet(() => (this._heroEl && this._heroEl.isConnected) ? this._heroEl : document.querySelector('canvas[data-net="hero"]'), {
       cursorThread: true,
       onClick: (x, y) => { if (this.hero.nodes.length >= 48) return; this.hero.add({ fx: x / this.hero.W, fy: y / this.hero.H, label: kinds[Math.floor(Math.random() * kinds.length)].toUpperCase() }); this.setState({ heroCount: this.hero.nodes.length }); }
     });
-    [[.58,.28,'SERVER'],[.74,.18,'GPU'],[.88,.34,'WORKSTATION'],[.66,.5,'LAPTOP'],[.84,.62,'SERVER'],[.95,.12,'NPU'],[.52,.62,'CPU'],[.96,.5,'LAPTOP'],[.72,.8,'WORKSTATION']].forEach(s => this.hero.add({ fx: s[0], fy: s[1], label: s[2] }));
-    this.con = this.makeNet(() => (this._conEl && this._conEl.isConnected) ? this._conEl : document.querySelector('canvas[data-net="console"]'), {
-      pulseRate: .02,
-      onClick: (x, y) => { const n = this.con.hit(x, y); if (n && n.id) this.fail(n.id); }
-    });
-    this.con.add({ fx: .5, fy: .5, label: 'HYPHA FABRIC', big: true, id: 0 });
-    [['Laptop', 'Windows'], ['Workstation', 'Ubuntu'], ['Server', 'Red Hat'], ['GPU node', 'Rocky']].forEach(([k, o]) => this.addDevice(k, o, true));
-    this.setState({ heroCount: this.hero.nodes.length, log: ['fabric formed · 4 nodes · 4 operating systems'] });
+    [[.58,.28,'SERVER'],[.74,.18,'GPU'],[.88,.34,'DESKTOP'],[.66,.5,'LAPTOP'],[.84,.62,'SERVER'],[.95,.12,'NPU'],[.52,.62,'CPU'],[.96,.5,'LAPTOP'],[.72,.8,'DESKTOP']].forEach(s => this.hero.add({ fx: s[0], fy: s[1], label: s[2] }));
+
+    // Chapter 1: the shared pool
+    this.con = this.makeNet(() => (this._conEl && this._conEl.isConnected) ? this._conEl : document.querySelector('canvas[data-net="console"]'), { pulseRate: .02 });
+    this.con.add({ fx: .5, fy: .5, label: 'SHARED POOL', big: true, id: 0 });
+    [['Laptop', 'Windows'], ['Desktop', 'Ubuntu'], ['Server', 'Red Hat']].forEach(([k, o]) => this.addDevice(k, o, true));
+    this.setState({ heroCount: this.hero.nodes.length, log: ['3 machines already sharing their spare capacity'] });
+
+    // Chapter 1: breaking down the barriers
     this.barrierA = 1;
     this.vis = this.makeNet(() => (this._visEl && this._visEl.isConnected) ? this._visEl : document.querySelector('canvas[data-net="vision"]'), {
       manual: true, labelAbove: true, pulseRate: .012,
@@ -620,19 +762,38 @@ class Component extends DCLogic {
         if (this.barrierA > .02) { ctx.strokeStyle = `rgba(${window.HYPHA_THEME.pal().failed},${(.7 * this.barrierA).toFixed(3)})`; ctx.lineWidth = 2; ctx.setLineDash([6, 6]); [1 / 3, 2 / 3].forEach(x => { const y0 = H * (1 - this.barrierA) * .5; ctx.beginPath(); ctx.moveTo(x * W, 34 + y0); ctx.lineTo(x * W, H - 12 - y0); ctx.stroke(); }); ctx.setLineDash([]); ctx.lineWidth = 1; }
       }
     });
-    const groups = [['CPU', 'GPU', 'TPU/NPU', 'LAPTOP'], ['WINDOWS', 'LINUX', 'UBUNTU', 'RED HAT'], ['ON-PREMISE', 'AIR-GAPPED', 'REMOTE SITE']];
+    const groups = [['CPU', 'GPU', 'TPU/NPU', 'LAPTOP'], ['WINDOWS', 'LINUX', 'APPLE', 'RED HAT'], ['ON-PREMISE', 'AIR-GAPPED', 'REMOTE SITE']];
     const G = groups.map((g, gi) => g.map((label, i) => { const n = { label, fx: (gi + .5) / 3 + ((i % 2) ? .045 : -.045), fy: .22 + i * (.64 / (g.length - 1)) }; this.vis.add(n); return n; }));
     G.forEach(g => g.forEach((n, i) => { if (i) this.vis.link(g[i - 1], n); }));
     this.crossEdges = [];
     [[0, 1], [1, 2], [0, 2]].forEach(([x, y]) => G[x].forEach((n, i) => { const m = G[y][i % G[y].length]; if ((i + x + y) % 2 === 0 || x + 1 === y) this.crossEdges.push(this.vis.link(n, m, { hide: true })); }));
+
+    // Chapter 2: self-healing
+    this.heal = this.makeNet(() => (this._healEl && this._healEl.isConnected) ? this._healEl : document.querySelector('canvas[data-net="heal"]'), {
+      manual: true, pulseRate: .03,
+      onClick: (x, y) => { const n = this.heal.hit(x, y); if (n && n.id) this.unplug(n.id); }
+    });
+    const hub = { fx: .5, fy: .5, label: 'HYPHA', big: true, id: 0 }; this.heal.add(hub);
+    this.healNodes = [[.18, .22, 'LAPTOP'], [.5, .12, 'DESKTOP'], [.8, .22, 'SERVER'], [.82, .78, 'GRAPHICS CARD'], [.5, .88, 'LAPTOP'], [.16, .78, 'SERVER']]
+      .map((r, i) => { const n = { fx: r[0], fy: r[1], label: r[2], id: i + 1 }; this.heal.add(n); this.heal.link(hub, n); return n; });
+    this.healNodes.forEach((n, i) => this.heal.link(n, this.healNodes[(i + 1) % this.healNodes.length]));
+    this._jp = setInterval(() => {
+      if (this.state.tab !== 'heal' || this.state.jobDone) return;
+      const paused = this.state.healStep === 1;
+      if (paused) return;
+      const p = Math.min(100, this.state.jobP + .8);
+      if (p >= 100) { this.setState({ jobP: 100, jobDone: true }); this.later(() => this.setState({ jobP: 0, jobDone: false }), 2000); }
+      else this.setState({ jobP: p });
+    }, 120);
+
     let last = 0;
-    const loop = () => { cancelAnimationFrame(this._raf); const now = performance.now(); last = now; this.hero.draw(now); this.con.draw(now); this.vis && this.vis.draw(now); this._raf = requestAnimationFrame(loop); };
+    const loop = () => { cancelAnimationFrame(this._raf); const now = performance.now(); last = now; [this.hero, this.con, this.vis, this.heal].forEach(n => n && n.draw(now)); this._raf = requestAnimationFrame(loop); };
     this._raf = requestAnimationFrame(loop);
     this._wd = setInterval(() => { if (performance.now() - last > 60) loop(); }, 33);
-    this.replay();
+    if (this.TABS.some(t => t[0] === h)) { this.setState({ tab: h }); this.onEnter(h); } else this.replay();
   }
-  componentWillUnmount() { clearInterval(this._w); clearInterval(this._wd); clearInterval(this._a); cancelAnimationFrame(this._raf); (this._to || []).forEach(clearTimeout); }
-  pushLog(t, kind) { this.setState(s => ({ log: s.log.concat([(kind || '') + t]).slice(-6) })); }
+  componentWillUnmount() { [this._w, this._wd, this._a, this._jp, this._g].forEach(clearInterval); cancelAnimationFrame(this._raf); (this._to || []).forEach(clearTimeout); }
+  pushLog(t, kind) { this.setState(s => ({ log: s.log.concat([(kind || '') + t]).slice(-4) })); }
   later(fn, ms) { this._to = this._to || []; this._to.push(setTimeout(fn, ms)); }
   spot() {
     let best = null, bd = -1;
@@ -644,55 +805,103 @@ class Component extends DCLogic {
     return best;
   }
   addDevice(kind, osOverride, silent) {
-    if (this.state.fleet.length >= 14) return this.pushLog('fleet limit for this demo reached');
-    const id = this.nextId++, os = osOverride || this.state.os, name = `node-${String(id).padStart(2, '0')}`;
-    this.con.add(Object.assign({ id, label: name, sub: `${kind} / ${os}` }, this.spot()));
+    if (this.state.fleet.length >= 12) return this.pushLog('That’s plenty for this demo — imagine the rest of your building.');
+    const id = this.nextId++, os = osOverride || this.osPool[Math.floor(Math.random() * this.osPool.length)];
+    this.con.add(Object.assign({ id, label: kind.toUpperCase(), sub: os }, this.spot()));
     this.setState(s => ({ fleet: s.fleet.concat([{ id, kind, os, status: 'live' }]) }));
-    if (!silent) this.pushLog(`${name} · ${kind} / ${os} joined the fabric — no new hardware required`);
+    if (!silent) this.pushLog(`${kind} (${os}) joined the pool — no new hardware needed`, '+ ');
   }
-  fail(id) {
-    const f = this.state.fleet.find(x => x.id === id); if (!f || f.status !== 'live') return;
-    const nm = `node-${String(id).padStart(2, '0')}`;
-    const setS = (st) => { this.con.setStatus(id, st); this.setState(s => ({ fleet: s.fleet.map(x => x.id === id ? Object.assign({}, x, { status: st }) : x) })); };
-    setS('failed'); this.pushLog(`${nm} stopped responding — failure detected`, '! ');
-    this.later(() => this.pushLog(`work redistributed across ${this.state.fleet.filter(x => x.status === 'live').length} live nodes`), 800);
-    this.later(() => setS('recovering'), 1600);
-    this.later(() => { setS('live'); this.pushLog(`${nm} recovered automatically — no manual intervention`, '✓ '); }, 2800);
+  unplug(id) {
+    if (this.healBusy) return;
+    const live = this.healNodes.filter(n => n.status === 'live');
+    const n = id ? this.healNodes.find(x => x.id === id) : live[Math.floor(Math.random() * live.length)];
+    if (!n || n.status !== 'live') return;
+    this.healBusy = true;
+    const set = (st) => { n.status = st; this.setState({ healTick: Date.now() }); };
+    set('failed'); this.setState({ healStep: 1 });
+    this.later(() => { set('recovering'); this.setState({ healStep: 2 }); }, 1400);
+    this.later(() => { set('live'); this.setState({ healStep: 3 }); }, 2800);
+    this.later(() => { this.healBusy = false; this.setState({ healStep: 0 }); }, 4800);
+  }
+  runGates() {
+    clearInterval(this._g); this.setState({ gateAt: 0 });
+    const s = this.scenData[this.state.scen], end = s.stop < 0 ? 5 : s.stop + 1;
+    this._g = setInterval(() => { const a = this.state.gateAt + 1; this.setState({ gateAt: a }); if (a >= end) clearInterval(this._g); }, 650);
   }
   replay() {
     clearInterval(this._a); const t0 = Date.now(); this.setState({ t: 0 });
     this._a = setInterval(() => { const t = Math.min(1, (Date.now() - t0) / 1600); this.setState({ t: 1 - Math.pow(1 - t, 3) }); if (t >= 1) clearInterval(this._a); }, 30);
   }
   fmt(v, d) { return d ? v.toFixed(d) : Math.round(v).toLocaleString('en-US'); }
+  counter(c, t) { const v = c.to * t; return { label: c.label, v: (c.pre || '') + (c.short ? Math.round(v / 1e6) + 'M' : this.fmt(v, c.d)) + (c.suf || '') }; }
+  bar(x, t) { return { label: x.label, v: (x.v * t).toFixed(x.d || 0) + x.unit, w: (x.v / x.max * 100 * t).toFixed(1) + '%', color: x.color, vcolor: x.vcolor || x.color }; }
   renderVals() {
     const D = window.HYPHA_DATA || { os: [], systems: [], does: [], why: [], pillars: [], papers: [{}], values: [] };
-    const st = this.state, pad = i => String(i + 1).padStart(2, '0');
+    const st = this.state, t = st.t, pad = i => String(i + 1).padStart(2, '0');
     const pill = (on) => ({ bg: on ? 'var(--accent-bg)' : 'transparent', fg: on ? 'var(--on-accent)' : 'var(--fg-soft)', border: on ? 'var(--accent-bg)' : 'var(--line-strong)' });
-    const b = this.benches[st.bench], t = st.t, P = D.papers[st.paper] || {};
+    const b = this.benches[st.bench], P = D.papers[st.paper] || {};
     const form = window.HYPHA_FORM ? window.HYPHA_FORM(this) : {};
-    const ti = this.TABS.findIndex(x => x[0] === st.tab), nx = this.TABS[ti + 1], pv = this.TABS[ti - 1];
-    const show = {}; this.TABS.forEach(([k]) => { show[k] = k === st.tab ? 'block' : 'none'; }); show.vision2 = show.vision;
+    const ti = this.TABS.findIndex(x => x[0] === st.tab), cur = this.TABS[ti], nx = this.TABS[ti + 1], pv = this.TABS[ti - 1];
+    const show = {}; this.TABS.forEach(([k]) => { show[k] = k === st.tab ? 'block' : 'none'; });
+    const healthy = (this.healNodes || []).filter(n => n.status === 'live').length;
+    const job = this.jobsData[st.job], scen = this.scenData[st.scen], gEnd = scen.stop < 0 ? 5 : scen.stop + 1, gDone = st.gateAt >= gEnd;
+    const vTone = scen.kind === 'ok' ? 'var(--accent)' : scen.kind === 'redirect' ? 'var(--recover)' : 'var(--warn)';
     return Object.assign({
       show, tabs: this.TABS.map(([k, l]) => ({ label: l, onClick: (e) => this.setTab(k, e), bg: k === st.tab ? 'var(--accent-bg)' : 'transparent', fg: k === st.tab ? 'var(--on-accent)' : 'var(--muted)', border: k === st.tab ? 'var(--accent-bg)' : 'var(--line)' })),
-      goHome: (e) => this.setTab('home', e), goContact: (e) => this.setTab('contact', e), goConsole: (e) => this.setTab('console', e),
-      nextLabel: nx ? nx[1] : '', nextVis: nx ? 'visible' : 'hidden', goNext: () => nx && this.setTab(nx[0]),
+      goHome: (e) => this.setTab('home', e), goContact: (e) => this.setTab('contact', e), goStory: (e) => this.setTab('have', e),
+      nextLabel: nx ? nx[1] : '', nextPrompt: cur ? cur[2] : '', nextVis: nx ? 'visible' : 'hidden', goNext: () => nx && this.setTab(nx[0]),
       prevLabel: pv ? pv[1] : '', prevVis: pv ? 'visible' : 'hidden', goPrev: () => pv && this.setTab(pv[0]),
-      heroRef: this.heroRef, visionRef: this.visionRef,
-      toggleBarriers: () => this.setBarriers(!st.barriersOpen),
       toggleTheme: () => this.setState({ theme: window.HYPHA_THEME.set(st.theme === 'light' ? 'dark' : 'light') }),
       themeIcon: st.theme === 'light' ? '☾' : '☀', themeLabel: st.theme === 'light' ? 'Dark' : 'Light',
       themeAria: st.theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode',
-      barrierBtn: st.barriersOpen ? 'Restore the barriers' : 'Break down the barriers →',
+      heroRef: this.heroRef, consoleRef: this.consoleRef, visionRef: this.visionRef, healRef: this.healRef, heroCount: st.heroCount,
+
+      doors: this.doorData.map(d => Object.assign({ onClick: () => this.setTab(d.tab) }, d)),
+
+      kinds: Object.keys(this.weights).map(k => ({ k, note: this.kindNotes[k], onClick: () => this.addDevice(k) })),
+      fleet: st.fleet.map(f => ({ weight: this.weights[f.kind], seg: ['var(--seg1)', 'var(--seg2)', 'var(--seg3)'][f.id % 3] })),
+      fleetCount: st.fleet.length, osCount: new Set(st.fleet.map(f => f.os)).size,
+      log: st.log.map(l => ({ t: '> ' + l.replace(/^\+ /, ''), color: l.startsWith('+ ') ? 'var(--accent)' : 'var(--muted)' })),
+      toggleBarriers: () => this.setBarriers(!st.barriersOpen),
+      barrierBtn: st.barriersOpen ? 'Put the walls back' : 'Break down the walls →',
       barrierBtnBg: st.barriersOpen ? 'transparent' : 'var(--accent-bg)', barrierBtnFg: st.barriersOpen ? 'var(--accent)' : 'var(--on-accent)',
-      barrierState: st.barriersOpen ? 'Hardware, operating systems, and locations working together as shared capacity' : 'Separate silos: hardware, operating systems, locations',
-      barrierCount: st.barriersOpen ? '1 compute fabric' : '3 isolated pools', consoleRef: this.consoleRef, heroCount: st.heroCount,
-      osList: D.os.map(k => Object.assign({ k, onClick: () => this.setState({ os: k }) }, pill(k === st.os))),
-      kinds: Object.keys(this.weights).map(k => ({ k, onClick: () => this.addDevice(k) })),
-      workloads: D.systems.map(k => Object.assign({ k, onClick: () => { this.setState({ workload: k }); this.pushLog(`${k} workload attached as-is — augmented, not rewritten`); } }, pill(k === st.workload))),
-      workloadNote: `${st.workload}: HYPHA runs alongside it. Augments existing workloads rather than requiring a rewrite.`,
-      fleet: st.fleet.map(f => ({ weight: this.weights[f.kind], seg: f.status === 'failed' ? 'var(--warn)' : f.status === 'recovering' ? 'var(--recover)' : ['var(--seg1)', 'var(--seg2)', 'var(--seg3)'][f.id % 3] })),
-      fleetCount: st.fleet.length, liveCount: st.fleet.filter(f => f.status === 'live').length,
-      log: st.log.map(l => ({ t: '> ' + l, color: l.startsWith('! ') ? 'var(--warn)' : l.startsWith('✓ ') ? 'var(--accent)' : 'var(--muted)' })),
+      barrierState: st.barriersOpen ? 'Hardware, operating systems and locations working as one' : 'Separate islands: hardware, operating systems, locations',
+      barrierCount: st.barriersOpen ? '1 shared pool' : '3 separate islands',
+      memBars: [
+        { label: 'The AI model needs', v: 55, max: 64, unit: ' GB', color: 'var(--warn)' },
+        { label: 'Big card alone', v: 48, max: 64, unit: ' GB', color: 'var(--dim)', vcolor: 'var(--muted)' },
+        { label: 'Small card alone', v: 12, max: 64, unit: ' GB', color: 'var(--dim)', vcolor: 'var(--muted)' },
+        { label: 'Both together, with HYPHA', v: 60, max: 64, unit: ' GB', color: 'var(--accent)' }
+      ].map(x => this.bar(x, t)),
+
+      unplug: () => this.unplug(), healthyCount: healthy, healthColor: healthy === 6 ? 'var(--accent)' : 'var(--warn)',
+      jobW: st.jobP.toFixed(1) + '%',
+      jobLabel: st.jobDone ? 'done ✓' : st.healStep === 1 ? Math.floor(st.jobP) + '% · moving work…' : Math.floor(st.jobP) + '%',
+      healSteps: this.healData.map(([k, body], i) => {
+        const on = i === st.healStep, past = st.healStep > 0 && i < st.healStep;
+        return { n: pad(i), k, body, bg: on ? 'var(--panel-sel)' : 'transparent', op: on ? 1 : past ? .8 : .5,
+          numColor: on ? (i === 1 ? 'var(--warn)' : 'var(--accent)') : 'var(--dim)', color: on ? 'var(--fg)' : 'var(--fg-soft)' };
+      }),
+      marathon: [{ label: 'hours non-stop', to: 59 }, { label: 'crashes', to: 0 }, { label: 'people needed to step in', to: 0 }].map(c => this.counter(c, t)),
+
+      jobs: this.jobsData.map((j, i) => ({ n: pad(i), k: j.k, who: j.who, onClick: () => { this.setState({ job: i }); this.replay(); }, bg: i === st.job ? 'var(--panel-sel)' : 'transparent', fg: i === st.job ? 'var(--accent)' : 'var(--fg-soft)' })),
+      job, jobCounters: job.counters.map(c => this.counter(c, t)),
+
+      scens: this.scenData.map((s, i) => Object.assign({ k: s.k, onClick: () => { this.setState({ scen: i }); this.later(() => this.runGates(), 0); } }, pill(i === st.scen))),
+      gates: this.gateData.map(([k, q], i) => {
+        const done = i < st.gateAt, fail = done && i === scen.stop, pass = done && !fail;
+        const failTone = scen.kind === 'redirect' ? 'var(--recover)' : 'var(--warn)';
+        return { k, q, sym: pass ? '✓' : fail ? '✕' : String(i + 1), ring: fail ? failTone : pass ? 'var(--accent)' : 'var(--line-strong)',
+          fill: pass ? 'var(--accent-bg)' : 'var(--bg)', mark: pass ? 'var(--on-accent)' : fail ? failTone : 'var(--faint)', color: done ? 'var(--fg)' : 'var(--muted)' };
+      }),
+      gateLine: (st.gateAt <= 1 ? 0 : Math.min(st.gateAt - 1, 4) / 4 * 80).toFixed(1) + '%',
+      gateLineColor: gDone && scen.stop >= 0 ? vTone : 'var(--accent)',
+      verdictTag: gDone ? scen.tag : 'checking…', verdict: gDone ? scen.text : 'HYPHA asks each question in turn…',
+      verdictBg: gDone ? (scen.kind === 'ok' ? 'var(--accent-bg)' : 'transparent') : 'var(--track)',
+      verdictFg: gDone ? (scen.kind === 'ok' ? 'var(--on-accent)' : vTone) : 'var(--muted)',
+      keeps: this.keepData,
+
+      jumps: [['Verified results', 'results'], ['White papers', 'papers'], ['How it works', 'how']].map(([k, id]) => ({ k, onClick: () => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth' }); } })),
       does: D.does.map((d, i) => ({ n: pad(i), text: d.text })), why: D.why, values: D.values, os: D.os,
       benches: this.benches.map((x, i) => ({ k: x.k, bg: i === st.bench ? 'var(--bg)' : 'transparent', fg: i === st.bench ? 'var(--accent)' : 'var(--on-accent)', onClick: () => { this.setState({ bench: i }); this.replay(); } })),
       bench: b, replay: () => this.replay(),

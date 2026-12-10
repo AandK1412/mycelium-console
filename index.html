@@ -198,8 +198,9 @@ input,textarea,button{font:inherit;color:inherit}
   <div data-screen-label="home" style="display:{{ show.home }}">
   <header id="top" style="position:relative;height:calc(100vh - 64px);min-height:560px;overflow:hidden;border-bottom:1px solid var(--line)">
     <canvas data-net="hero" ref="{{ heroRef }}" style="position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;display:block"></canvas>
-    <div style="position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:flex-end;gap:20px;padding:0 clamp(20px,4vw,48px) 64px">
-      <h1 style="margin:0;font-size:clamp(48px,8vw,112px);line-height:.92;letter-spacing:-0.045em;font-weight:500;max-width:980px">Your computers can do more, together.</h1>
+    <div style="position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:48px clamp(20px,4vw,48px) 96px">
+      <h1 style="margin:0;font-size:clamp(80px,14vw,200px);line-height:.85;letter-spacing:-0.05em;font-weight:700">HYPHA</h1>
+      <p style="margin:0;font-size:clamp(28px,3.6vw,48px);line-height:1.08;letter-spacing:-0.03em;font-weight:500;max-width:640px">Your computers can do more, together.</p>
       <p style="margin:0;font-size:clamp(18px,2vw,22px);line-height:1.45;color:var(--fg-soft);max-width:520px">HYPHA joins the computers you already own into one, like fungus linking trees in a forest.</p>
       <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
         <a href="#have" sc-camel-on-click="{{ goStory }}" style="pointer-events:auto;background:var(--accent-bg);color:var(--on-accent);padding:14px 22px;border-radius:999px;font-weight:600" style-hover="background:var(--accent-bg-hover);color:var(--on-accent)">See how it works →</a>
@@ -742,7 +743,7 @@ class Component extends DCLogic {
       cursorThread: true,
       onClick: (x, y) => { if (this.hero.nodes.length >= 48) return; this.hero.add({ fx: x / this.hero.W, fy: y / this.hero.H, label: kinds[Math.floor(Math.random() * kinds.length)].toUpperCase() }); this.setState({ heroCount: this.hero.nodes.length }); }
     });
-    [[.58,.28,'SERVER'],[.74,.18,'GPU'],[.88,.34,'DESKTOP'],[.66,.5,'LAPTOP'],[.84,.62,'SERVER'],[.95,.12,'NPU'],[.52,.62,'CPU'],[.96,.5,'LAPTOP'],[.72,.8,'DESKTOP']].forEach(s => this.hero.add({ fx: s[0], fy: s[1], label: s[2] }));
+    [[.56,.14,'SERVER'],[.73,.09,'GPU'],[.9,.16,'NPU'],[.64,.36,'LAPTOP'],[.82,.32,'DESKTOP'],[.96,.46,'LAPTOP'],[.55,.6,'CPU'],[.74,.56,'SERVER'],[.9,.72,'DESKTOP'],[.63,.84,'GPU'],[.8,.9,'LAPTOP']].forEach(s => this.hero.add({ fx: s[0], fy: s[1], label: s[2] }));
 
     // Chapter 1: the shared pool
     this.con = this.makeNet(() => (this._conEl && this._conEl.isConnected) ? this._conEl : document.querySelector('canvas[data-net="console"]'), { pulseRate: .02 });

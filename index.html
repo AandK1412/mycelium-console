@@ -1,8 +1,10 @@
 <!DOCTYPE html>
-<html><head>
+<html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HYPHA Console · TKT, Inc</title>
+<title>HYPHA · TKT, Inc</title>
+<meta name="description" content="HYPHA joins the computers you already own into one shared engine: it heals itself when a machine fails, speeds up everyday jobs and keeps your data in your own building.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <script src="js/theme.js"></script>
 <style>
 :root {
@@ -178,7 +180,7 @@ html{scroll-behavior:smooth}*{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:'Bricolage Grotesque',sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-decoration:none}a:hover{color:var(--fg)}
 input,textarea,button{font:inherit;color:inherit}
-@media (max-width:640px){[data-gates]{grid-template-columns:1fr!important;gap:12px!important}[data-gate]{flex-direction:row!important;align-items:center!important;text-align:left!important;gap:14px!important}[data-gate]>span:first-child{width:40px!important;height:40px!important;flex:none;font-size:15px!important}[data-gate-k]{width:86px;flex:none}[data-gate-line]{display:none}}
+@media (max-width:640px){nav{position:static!important}[data-gates]{grid-template-columns:1fr!important;gap:12px!important}[data-gate]{flex-direction:row!important;align-items:center!important;text-align:left!important;gap:14px!important}[data-gate]>span:first-child{width:40px!important;height:40px!important;flex:none;font-size:15px!important}[data-gate-k]{width:86px;flex:none}[data-gate-line]{display:none}}
 </style>
 </helmet>
 <div style="min-height:100vh">
@@ -311,7 +313,11 @@ input,textarea,button{font:inherit;color:inherit}
   </section>
 
   <section style="padding:48px clamp(20px,4vw,48px) 96px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
-    <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">Proof · a 59-hour test</span>
+    <div style="display:flex;flex-direction:column;gap:12px;max-width:820px">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">Proof</span>
+      <h3 style="margin:0;font-size:clamp(26px,3vw,38px);font-weight:500;letter-spacing:-0.03em;line-height:1.1">We killed a graphics card in the middle of an AI answer. HYPHA still finished it.</h3>
+      <p style="margin:0;font-size:17px;line-height:1.55;color:var(--fg-soft)">No one had to step in. And in a separate 59-hour test:</p>
+    </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)">
       <sc-for list="{{ marathon }}" as="c" hint-placeholder-count="3">
         <div style="background:var(--bg);padding:30px;display:flex;flex-direction:column;gap:8px"><span style="font-size:clamp(48px,6vw,80px);line-height:1;font-weight:500;letter-spacing:-0.04em;font-variant-numeric:tabular-nums;color:var(--accent)">{{ c.v }}</span><span style="font-size:17px;color:var(--fg-soft)">{{ c.label }}</span></div>
@@ -587,23 +593,20 @@ class Component extends DCLogic {
     ['contact', 'About & contact', '']
   ];
   OLD = { console: 'have', vision: 'have', results: 'more', papers: 'more', about: 'contact' };
-  state = { theme: window.HYPHA_THEME ? window.HYPHA_THEME.get() : 'dark', barriersOpen: false, tab: 'home', heroCount: 0, fleet: [], log: [], bench: 0, t: 1, paper: 0, pillar: 0,
+  state = { theme: window.HYPHA_THEME ? window.HYPHA_THEME.get() : 'dark', tab: 'home', heroCount: 0, fleet: [], log: [], bench: 0, t: 1, paper: 0, pillar: 0,
     healStep: 0, healTick: 0, jobP: 0, jobDone: false, job: 0, scen: 0, gateAt: 0,
     form: { name: '', email: '', message: '', consent: false }, errors: { name: '', email: '', message: '', consent: '' }, sent: false, tried: false };
   heroRef = (el) => { if (el) this._heroEl = el; };
   consoleRef = (el) => { if (el) this._conEl = el; };
-  visionRef = (el) => { if (el) this._visEl = el; };
   healRef = (el) => { if (el) this._healEl = el; };
-  setBarriers(open) { this.setState({ barriersOpen: open }); (this.crossEdges || []).forEach(e => { e.hide = !open; }); }
   nextId = 1;
   weights = { 'Laptop': 1, 'Desktop': 2, 'Server': 3, 'Graphics card': 4 };
-  kindNotes = { 'Laptop': 'everyday machine', 'Desktop': 'workstation', 'Server': 'closet or rack', 'Graphics card': 'accelerator' };
   osPool = ['Windows', 'Linux', 'Ubuntu', 'Red Hat', 'Rocky', 'Apple'];
 
   doorData = [
     { kicker: 'Use what you have', fig: '2 → 1', text: 'graphics cards, too small alone, ran one big AI model together.', cta: 'See how', tab: 'have' },
-    { kicker: 'Self-healing', fig: '0', text: 'crashes in 59 hours non-stop.', cta: 'Watch it heal', tab: 'heal' },
-    { kicker: 'Everyday jobs', fig: '56 s', text: 'to process 100 million records on two ordinary computers.', cta: 'Pick a job', tab: 'jobs' },
+    { kicker: 'Self-healing', fig: '0', text: 'people needed when a graphics card was killed mid-answer.', cta: 'Watch it heal', tab: 'heal' },
+    { kicker: 'Everyday jobs', fig: '55.9 s', text: 'to process 100 million records on two ordinary computers.', cta: 'Pick a job', tab: 'jobs' },
     { kicker: 'Security', fig: '5', text: 'checks before any computer gets work.', cta: 'Try it', tab: 'security' }
   ];
   healData = [
@@ -615,7 +618,7 @@ class Component extends DCLogic {
   jobsData = [
     { k: 'Old record systems', who: 'Banks · insurers · government', headline: '100 million old-format records in under a minute.',
       counters: [{ label: 'records', to: 100, suf: ' million' }, { label: 'seconds', to: 55.9, d: 1 }] },
-    { k: 'Big spreadsheets', who: 'Finance · operations', headline: '9.5 million rows in under 2 seconds.',
+    { k: 'Big data tables', who: 'Finance · operations', headline: '9.5 million rows in under 2 seconds.',
       counters: [{ label: 'rows', to: 9.5, d: 1, suf: ' million' }, { label: 'seconds', to: 2, pre: '< ' }] },
     { k: 'Piles of documents', who: 'Legal · research', headline: 'Over a million court opinions, cleaned and sorted.',
       counters: [{ label: 'court opinions', to: 1010062 }, { label: 'computers', to: 2 }] },
@@ -727,7 +730,7 @@ class Component extends DCLogic {
   setTab(k, e) {
     if (e && e.preventDefault) e.preventDefault();
     if (!this.TABS.some(t => t[0] === k)) return;
-    this.setState({ tab: k }); window.scrollTo(0, 0);
+    this.setState({ tab: k }); window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     try { history.replaceState(null, '', '#' + k); } catch (err) {}
     this.onEnter(k);
   }
@@ -751,23 +754,6 @@ class Component extends DCLogic {
     [['Laptop', 'Windows'], ['Desktop', 'Ubuntu'], ['Server', 'Red Hat']].forEach(([k, o]) => this.addDevice(k, o, true));
     this.setState({ heroCount: this.hero.nodes.length, log: ['3 machines already sharing their spare capacity'] });
 
-    // Chapter 1: breaking down the barriers
-    this.barrierA = 1;
-    this.vis = this.makeNet(() => (this._visEl && this._visEl.isConnected) ? this._visEl : document.querySelector('canvas[data-net="vision"]'), {
-      manual: true, labelAbove: true, pulseRate: .012,
-      before: (ctx, W, H) => {
-        const target = this.state.barriersOpen ? 0 : 1; this.barrierA += (target - this.barrierA) * .08;
-        ctx.font = '10px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
-        [['HARDWARE', 1 / 6], ['OPERATING SYSTEMS', .5], ['LOCATIONS', 5 / 6]].forEach(([t, x]) => { ctx.fillStyle = `rgba(${window.HYPHA_THEME.pal().muted},.8)`; ctx.fillText(t, x * W, 22); });
-        ctx.textAlign = 'left';
-        if (this.barrierA > .02) { ctx.strokeStyle = `rgba(${window.HYPHA_THEME.pal().failed},${(.7 * this.barrierA).toFixed(3)})`; ctx.lineWidth = 2; ctx.setLineDash([6, 6]); [1 / 3, 2 / 3].forEach(x => { const y0 = H * (1 - this.barrierA) * .5; ctx.beginPath(); ctx.moveTo(x * W, 34 + y0); ctx.lineTo(x * W, H - 12 - y0); ctx.stroke(); }); ctx.setLineDash([]); ctx.lineWidth = 1; }
-      }
-    });
-    const groups = [['CPU', 'GPU', 'TPU/NPU', 'LAPTOP'], ['WINDOWS', 'LINUX', 'APPLE', 'RED HAT'], ['ON-PREMISE', 'AIR-GAPPED', 'REMOTE SITE']];
-    const G = groups.map((g, gi) => g.map((label, i) => { const n = { label, fx: (gi + .5) / 3 + ((i % 2) ? .045 : -.045), fy: .22 + i * (.64 / (g.length - 1)) }; this.vis.add(n); return n; }));
-    G.forEach(g => g.forEach((n, i) => { if (i) this.vis.link(g[i - 1], n); }));
-    this.crossEdges = [];
-    [[0, 1], [1, 2], [0, 2]].forEach(([x, y]) => G[x].forEach((n, i) => { const m = G[y][i % G[y].length]; if ((i + x + y) % 2 === 0 || x + 1 === y) this.crossEdges.push(this.vis.link(n, m, { hide: true })); }));
 
     // Chapter 2: self-healing
     this.heal = this.makeNet(() => (this._healEl && this._healEl.isConnected) ? this._healEl : document.querySelector('canvas[data-net="heal"]'), {
@@ -788,7 +774,7 @@ class Component extends DCLogic {
     }, 120);
 
     let last = 0;
-    const loop = () => { cancelAnimationFrame(this._raf); const now = performance.now(); last = now; [this.hero, this.con, this.vis, this.heal].forEach(n => n && n.draw(now)); this._raf = requestAnimationFrame(loop); };
+    const loop = () => { cancelAnimationFrame(this._raf); const now = performance.now(); last = now; [this.hero, this.con, this.heal].forEach(n => n && n.draw(now)); this._raf = requestAnimationFrame(loop); };
     this._raf = requestAnimationFrame(loop);
     this._wd = setInterval(() => { if (performance.now() - last > 60) loop(); }, 33);
     if (this.TABS.some(t => t[0] === h)) { this.setState({ tab: h }); this.onEnter(h); } else this.replay();
@@ -855,19 +841,14 @@ class Component extends DCLogic {
       toggleTheme: () => this.setState({ theme: window.HYPHA_THEME.set(st.theme === 'light' ? 'dark' : 'light') }),
       themeIcon: st.theme === 'light' ? '☾' : '☀', themeLabel: st.theme === 'light' ? 'Dark' : 'Light',
       themeAria: st.theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode',
-      heroRef: this.heroRef, consoleRef: this.consoleRef, visionRef: this.visionRef, healRef: this.healRef, heroCount: st.heroCount,
+      heroRef: this.heroRef, consoleRef: this.consoleRef, healRef: this.healRef, heroCount: st.heroCount,
 
       doors: this.doorData.map(d => Object.assign({ onClick: () => this.setTab(d.tab) }, d)),
 
-      kinds: Object.keys(this.weights).map(k => ({ k, note: this.kindNotes[k], onClick: () => this.addDevice(k) })),
+      kinds: Object.keys(this.weights).map(k => ({ k, onClick: () => this.addDevice(k) })),
       fleet: st.fleet.map(f => ({ weight: this.weights[f.kind], seg: ['var(--seg1)', 'var(--seg2)', 'var(--seg3)'][f.id % 3] })),
       fleetCount: st.fleet.length, osCount: new Set(st.fleet.map(f => f.os)).size,
       log: st.log.map(l => ({ t: '> ' + l.replace(/^\+ /, ''), color: l.startsWith('+ ') ? 'var(--accent)' : 'var(--muted)' })),
-      toggleBarriers: () => this.setBarriers(!st.barriersOpen),
-      barrierBtn: st.barriersOpen ? 'Put the walls back' : 'Break down the walls →',
-      barrierBtnBg: st.barriersOpen ? 'transparent' : 'var(--accent-bg)', barrierBtnFg: st.barriersOpen ? 'var(--accent)' : 'var(--on-accent)',
-      barrierState: st.barriersOpen ? 'Hardware, operating systems and locations working as one' : 'Separate islands: hardware, operating systems, locations',
-      barrierCount: st.barriersOpen ? '1 shared pool' : '3 separate islands',
       memBars: [
         { label: 'The AI model needs', v: 55, max: 64, unit: ' GB', color: 'var(--warn)' },
         { label: 'Big card alone', v: 48, max: 64, unit: ' GB', color: 'var(--dim)', vcolor: 'var(--muted)' },

@@ -1,6 +1,6 @@
 # HYPHA · TKT, Inc
 
-A short, plain-language tour of HYPHA, TKT, Inc's distributed compute fabric, told as a story in tabs:
+A short, plain-language tour of HYPHA, TKT, Inc's distributed compute fabric, told as a story on one scrolling page. The tabs jump to each section and light up as you scroll:
 
 - **Home**: the idea in one line, with four headline numbers.
 - **Use what you have**: add computers to a shared pool, and the AI model too big for either graphics card.

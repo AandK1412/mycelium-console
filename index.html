@@ -179,16 +179,17 @@ html{scroll-behavior:smooth}*{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:'Bricolage Grotesque',sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-decoration:none}a:hover{color:var(--fg)}
 input,textarea,button{font:inherit;color:inherit}
-@media (max-width:640px){nav{position:static!important}[data-gates]{grid-template-columns:1fr!important;gap:12px!important}[data-gate]{flex-direction:row!important;align-items:center!important;text-align:left!important;gap:14px!important}[data-gate]>span:first-child{width:40px!important;height:40px!important;flex:none;font-size:15px!important}[data-gate-k]{width:86px;flex:none}[data-gate-line]{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:640px){nav{gap:10px!important;padding:10px 20px!important}[data-nav-right]{display:contents!important}[data-tabs]{order:3;width:100%;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}[data-tabs]::-webkit-scrollbar{display:none}[data-tab]{flex:none}[data-gates]{grid-template-columns:1fr!important;gap:12px!important}[data-gate]{flex-direction:row!important;align-items:center!important;text-align:left!important;gap:14px!important}[data-gate]>span:first-child{width:40px!important;height:40px!important;flex:none;font-size:15px!important}[data-gate-k]{width:86px;flex:none}[data-gate-line]{display:none}}
 </style>
 </helmet>
 <div style="min-height:100vh">
-  <nav style="position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:14px clamp(20px,4vw,48px);background:var(--nav-bg);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)">
+  <nav aria-label="Sections" style="position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:14px clamp(20px,4vw,48px);background:var(--nav-bg);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)">
     <div style="display:flex;gap:12px;align-items:baseline"><a href="#home" sc-camel-on-click="{{ goHome }}" style="color:var(--fg);font-weight:600;font-size:18px">TKT, Inc</a><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--faint)">/ hypha</span></div>
-    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
-    <div role="tablist" style="display:flex;gap:4px;flex-wrap:wrap">
+    <div data-nav-right style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+    <div data-tabs style="display:flex;gap:4px;flex-wrap:wrap">
       <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="7">
-        <button role="tab" sc-camel-on-click="{{ t.onClick }}" style="cursor:pointer;border:1px solid {{ t.border }};border-radius:999px;padding:8px 14px;font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;background:{{ t.bg }};color:{{ t.fg }};transition:all .2s" style-hover="color:var(--fg);border-color:var(--dim)">{{ t.label }}</button>
+        <button type="button" data-tab aria-current="{{ t.current }}" sc-camel-on-click="{{ t.onClick }}" style="cursor:pointer;border:1px solid {{ t.border }};border-radius:999px;padding:8px 14px;font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;background:{{ t.bg }};color:{{ t.fg }};transition:all .2s" style-hover="color:var(--fg);border-color:var(--dim)">{{ t.label }}</button>
       </sc-for>
     </div>
     <button type="button" sc-camel-on-click="{{ toggleTheme }}" aria-label="{{ themeAria }}" title="{{ themeAria }}" style="cursor:pointer;display:flex;align-items:center;gap:7px;border:1px solid var(--line-strong);border-radius:999px;padding:7px 13px 7px 11px;background:var(--panel);color:var(--fg-soft);font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;transition:all .2s" style-hover="border-color:var(--accent);color:var(--accent)"><span aria-hidden="true" style="font-size:14px;line-height:1">{{ themeIcon }}</span>{{ themeLabel }}</button>
@@ -196,10 +197,10 @@ input,textarea,button{font:inherit;color:inherit}
   </nav>
 
   <!-- ============ HOME ============ -->
-  <div data-screen-label="home" style="display:{{ show.home }}">
+  <div id="home" data-screen-label="home" style="">
   <header id="top" style="position:relative;height:calc(100vh - 64px);min-height:560px;overflow:hidden;border-bottom:1px solid var(--line)">
     <canvas data-net="hero" ref="{{ heroRef }}" style="position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;display:block"></canvas>
-    <div style="position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:48px clamp(20px,4vw,48px) 96px">
+    <div style="position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:48px clamp(20px,4vw,48px) clamp(56px,7vw,88px)">
       <h1 style="margin:0;font-size:clamp(80px,14vw,200px);line-height:.85;letter-spacing:-0.05em;font-weight:700">HYPHA</h1>
       <p style="margin:0;font-size:clamp(28px,3.6vw,48px);line-height:1.08;letter-spacing:-0.03em;font-weight:500;max-width:640px">Your computers can do more, together.</p>
       <p style="margin:0;font-size:clamp(18px,2vw,22px);line-height:1.45;color:var(--fg-soft);max-width:520px">HYPHA joins the computers you already own into one, like fungus linking trees in a forest.</p>
@@ -210,7 +211,7 @@ input,textarea,button{font:inherit;color:inherit}
     </div>
   </header>
 
-  <section style="padding:96px clamp(20px,4vw,48px);max-width:1320px;margin:0 auto">
+  <section style="padding:clamp(56px,7vw,88px) clamp(20px,4vw,48px);max-width:1320px;margin:0 auto">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px">
       <sc-for list="{{ doors }}" as="d" hint-placeholder-count="4">
         <button sc-camel-on-click="{{ d.onClick }}" style="cursor:pointer;text-align:left;border:1px solid var(--line-strong);background:var(--panel);padding:28px;display:flex;flex-direction:column;gap:12px;border-radius:4px;transition:all .2s" style-hover="border-color:var(--accent);background:var(--panel-hover)">
@@ -225,8 +226,8 @@ input,textarea,button{font:inherit;color:inherit}
   </div>
 
   <!-- ============ CHAPTER 1 · USE WHAT YOU HAVE ============ -->
-  <div data-screen-label="have" style="display:{{ show.have }}">
-  <section style="padding:96px clamp(20px,4vw,48px) 48px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:36px">
+  <div id="have" data-screen-label="have" style="border-top:1px solid var(--line)">
+  <section style="padding:clamp(56px,7vw,88px) clamp(20px,4vw,48px) 48px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:36px">
     <div style="display:flex;flex-direction:column;gap:14px;max-width:820px">
       <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">1 · Use what you have</span>
       <h2 style="margin:0;font-size:clamp(34px,4.6vw,60px);font-weight:500;letter-spacing:-0.04em;line-height:1.02">You already own the computing power you need.</h2>
@@ -260,7 +261,7 @@ input,textarea,button{font:inherit;color:inherit}
     </div>
   </section>
 
-  <section style="padding:48px clamp(20px,4vw,48px) 96px;max-width:1320px;margin:0 auto">
+  <section data-play="have" style="padding:48px clamp(20px,4vw,48px) clamp(56px,7vw,88px);max-width:1320px;margin:0 auto">
     <div style="border:1px solid var(--line-strong);background:var(--panel);padding:clamp(24px,3vw,40px);display:flex;flex-wrap:wrap;gap:40px;align-items:center;border-radius:4px">
       <div style="flex:1 1 300px;display:flex;flex-direction:column;gap:12px">
         <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">Proof</span>
@@ -280,8 +281,8 @@ input,textarea,button{font:inherit;color:inherit}
   </div>
 
   <!-- ============ CHAPTER 2 · SELF-HEALING ============ -->
-  <div data-screen-label="heal" style="display:{{ show.heal }}">
-  <section style="padding:96px clamp(20px,4vw,48px) 48px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:36px">
+  <div id="heal" data-screen-label="heal" style="border-top:1px solid var(--line)">
+  <section style="padding:clamp(56px,7vw,88px) clamp(20px,4vw,48px) 48px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:36px">
     <div style="display:flex;flex-direction:column;gap:14px;max-width:820px">
       <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">2 · It heals itself</span>
       <h2 style="margin:0;font-size:clamp(34px,4.6vw,60px);font-weight:500;letter-spacing:-0.04em;line-height:1.02">When a computer fails, the work doesn't.</h2>
@@ -311,7 +312,7 @@ input,textarea,button{font:inherit;color:inherit}
     </div>
   </section>
 
-  <section style="padding:48px clamp(20px,4vw,48px) 96px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
+  <section data-play="heal" style="padding:48px clamp(20px,4vw,48px) clamp(56px,7vw,88px);max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
     <div style="display:flex;flex-direction:column;gap:12px;max-width:820px">
       <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">Proof</span>
       <h3 style="margin:0;font-size:clamp(26px,3vw,38px);font-weight:500;letter-spacing:-0.03em;line-height:1.1">We killed a graphics card in the middle of an AI answer. HYPHA still finished it.</h3>
@@ -326,8 +327,8 @@ input,textarea,button{font:inherit;color:inherit}
   </div>
 
   <!-- ============ CHAPTER 3 · EVERYDAY JOBS ============ -->
-  <div data-screen-label="jobs" style="display:{{ show.jobs }}">
-  <section style="padding:96px clamp(20px,4vw,48px);max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:36px">
+  <div id="jobs" data-screen-label="jobs" style="border-top:1px solid var(--line)">
+  <section data-play="jobs" style="padding:clamp(56px,7vw,88px) clamp(20px,4vw,48px);max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:36px">
     <div style="display:flex;flex-direction:column;gap:14px;max-width:820px">
       <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">3 · Everyday jobs</span>
       <h2 style="margin:0;font-size:clamp(34px,4.6vw,60px);font-weight:500;letter-spacing:-0.04em;line-height:1.02">Big jobs, finished sooner.</h2>
@@ -353,8 +354,8 @@ input,textarea,button{font:inherit;color:inherit}
   </div>
 
   <!-- ============ CHAPTER 4 · SECURITY ============ -->
-  <div data-screen-label="security" style="display:{{ show.security }}">
-  <section style="padding:96px clamp(20px,4vw,48px) 48px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:36px">
+  <div id="security" data-screen-label="security" style="border-top:1px solid var(--line)">
+  <section data-play="security" style="padding:clamp(56px,7vw,88px) clamp(20px,4vw,48px) 48px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:36px">
     <div style="display:flex;flex-direction:column;gap:14px;max-width:820px">
       <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">4 · Safe by design</span>
       <h2 style="margin:0;font-size:clamp(34px,4.6vw,60px);font-weight:500;letter-spacing:-0.04em;line-height:1.02">Being plugged in isn't enough.</h2>
@@ -388,7 +389,7 @@ input,textarea,button{font:inherit;color:inherit}
     </div>
   </section>
 
-  <section style="padding:48px clamp(20px,4vw,48px) 96px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
+  <section style="padding:48px clamp(20px,4vw,48px) clamp(56px,7vw,88px);max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
     <h2 style="margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:500;letter-spacing:-0.03em;line-height:1.08">Your data stays with you.</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)">
       <sc-for list="{{ keeps }}" as="v" hint-placeholder-count="3">
@@ -402,8 +403,8 @@ input,textarea,button{font:inherit;color:inherit}
   </div>
 
   <!-- ============ KNOW MORE ============ -->
-  <div data-screen-label="more" style="display:{{ show.more }}">
-  <section style="padding:96px clamp(20px,4vw,48px) 56px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
+  <div id="more" data-screen-label="more" style="border-top:1px solid var(--line)">
+  <section style="padding:clamp(56px,7vw,88px) clamp(20px,4vw,48px) 56px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
     <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">For the technical reader</span>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:end">
       <h2 style="margin:0;font-size:clamp(40px,6vw,80px);font-weight:500;letter-spacing:-0.045em;line-height:.98">Know more</h2>
@@ -416,7 +417,7 @@ input,textarea,button{font:inherit;color:inherit}
     </div>
   </section>
 
-  <section id="results" style="scroll-margin-top:70px;padding:80px clamp(20px,4vw,48px) 96px;background:var(--accent-bg);color:var(--on-accent)">
+  <section id="results" data-play="more" style="padding:80px clamp(20px,4vw,48px) clamp(56px,7vw,88px);background:var(--accent-bg);color:var(--on-accent)">
     <div style="max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:32px">
       <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
         <div style="display:flex;flex-direction:column;gap:10px"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase">01 / benchmark replay</span><h2 style="margin:0;font-size:clamp(36px,5vw,64px);font-weight:500;letter-spacing:-0.04em">Verified Results</h2></div>
@@ -453,7 +454,7 @@ input,textarea,button{font:inherit;color:inherit}
     </div>
   </section>
 
-  <section id="papers" style="scroll-margin-top:70px;padding:96px clamp(20px,4vw,48px) 72px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:32px">
+  <section id="papers" style="padding:clamp(56px,7vw,88px) clamp(20px,4vw,48px) 72px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:32px">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:end">
       <div style="display:flex;flex-direction:column;gap:14px"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">02 / white papers</span><h2 style="margin:0;font-size:clamp(36px,5vw,64px);font-weight:500;letter-spacing:-0.04em">White Papers</h2></div>
       <p style="margin:0;font-size:19px;line-height:1.55;color:var(--fg-soft)">A practical, low cost path to distributed autonomy. Read one of the White Papers below to learn more about HYPHA.</p>
@@ -474,7 +475,7 @@ input,textarea,button{font:inherit;color:inherit}
     </div>
   </section>
 
-  <section id="how" style="scroll-margin-top:70px;padding:24px clamp(20px,4vw,48px) 56px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
+  <section id="how" style="padding:24px clamp(20px,4vw,48px) 56px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
     <div style="display:flex;flex-direction:column;gap:14px"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">03 / how it works</span><h2 style="margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:500;letter-spacing:-0.03em">What HYPHA Does</h2></div>
     <p style="margin:0;font-size:18px;line-height:1.6;color:var(--fg-soft);max-width:860px">HYPHA is a lightweight execution layer that intertwines existing computing resources into a unified compute fabric. It runs alongside the systems already in place (COBOL, Pandas, Spark, Kubernetes, plain Python) and removes the execution friction that makes those systems expensive to scale.</p>
     <div style="display:flex;flex-direction:column;border-top:1px solid var(--line)">
@@ -520,8 +521,8 @@ input,textarea,button{font:inherit;color:inherit}
   </div>
 
   <!-- ============ ABOUT & CONTACT ============ -->
-  <div data-screen-label="contact" style="display:{{ show.contact }}">
-  <section style="padding:96px clamp(20px,4vw,48px) 56px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
+  <div id="contact" data-screen-label="contact" style="border-top:1px solid var(--line)">
+  <section style="padding:clamp(56px,7vw,88px) clamp(20px,4vw,48px) 56px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:end">
       <div style="display:flex;flex-direction:column;gap:14px">
         <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">About TKT, Inc.</span>
@@ -541,7 +542,7 @@ input,textarea,button{font:inherit;color:inherit}
     </div>
   </section>
 
-  <section id="contact" style="padding:56px clamp(20px,4vw,48px) 80px;max-width:1320px;margin:0 auto">
+  <section style="padding:56px clamp(20px,4vw,48px) 80px;max-width:1320px;margin:0 auto">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:64px">
       <div style="display:flex;flex-direction:column;gap:28px">
         <h2 style="margin:0;font-size:clamp(30px,3.6vw,48px);font-weight:500;letter-spacing:-0.03em;line-height:1.05">See what your own machines could do.</h2>
@@ -569,30 +570,27 @@ input,textarea,button{font:inherit;color:inherit}
   </section>
   </div>
 
-  <div style="max-width:1320px;margin:0 auto;padding:8px clamp(20px,4vw,48px) 48px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
-    <button sc-camel-on-click="{{ goPrev }}" style="cursor:pointer;visibility:{{ prevVis }};border:1px solid var(--line-strong);background:transparent;border-radius:999px;padding:12px 20px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)" style-hover="border-color:var(--accent);color:var(--accent)">← {{ prevLabel }}</button>
-    <button sc-camel-on-click="{{ goNext }}" style="cursor:pointer;visibility:{{ nextVis }};border:0;background:var(--accent-bg);border-radius:999px;padding:14px 24px;font-size:16px;font-weight:600;color:var(--on-accent);display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right" style-hover="background:var(--accent-bg-hover)"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:400;text-transform:uppercase;letter-spacing:.08em;opacity:.7">Next · {{ nextLabel }}</span><span>{{ nextPrompt }} →</span></button>
-  </div>
   <footer style="padding:28px clamp(20px,4vw,48px);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)">
     <span>©Copyright. All rights reserved. Patent Pending.</span>
+    <a href="#home" sc-camel-on-click="{{ goHome }}" style="color:var(--muted)" style-hover="color:var(--fg)">Back to top ↑</a>
     <a href="https://www.tktconnect.net/privacy-policy/" target="_blank" style="color:var(--muted)" style-hover="color:var(--fg)">Privacy Policy</a>
   </footer>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script="">
 class Component extends DCLogic {
-  // [key, nav label, prompt shown on the "next" button that leads away from this tab]
+  // [section id, nav label], in page order
   TABS = [
-    ['home', 'Home', 'Start here'],
-    ['have', 'Use what you have', 'What happens when a machine breaks?'],
-    ['heal', 'Self-healing', 'What can it do for my work?'],
-    ['jobs', 'Everyday jobs', 'Is it safe?'],
-    ['security', 'Security', 'Want the technical detail?'],
-    ['more', 'Know more', 'Talk to us'],
-    ['contact', 'About & contact', '']
+    ['home', 'Home'],
+    ['have', 'Use what you have'],
+    ['heal', 'Self-healing'],
+    ['jobs', 'Everyday jobs'],
+    ['security', 'Security'],
+    ['more', 'Know more'],
+    ['contact', 'About & contact']
   ];
-  OLD = { console: 'have', vision: 'have', results: 'more', papers: 'more', about: 'contact' };
-  state = { theme: window.HYPHA_THEME ? window.HYPHA_THEME.get() : 'dark', tab: 'home', heroCount: 0, fleet: [], log: [], bench: 0, t: 1, paper: 0, pillar: 0,
+  OLD = { console: 'have', vision: 'have', about: 'contact', top: 'home' };
+  state = { theme: window.HYPHA_THEME ? window.HYPHA_THEME.get() : 'dark', tab: 'home', heroCount: 0, fleet: [], log: [], bench: 0, t_have: 0, t_heal: 0, t_jobs: 0, t_more: 0, paper: 0, pillar: 0,
     healStep: 0, healTick: 0, jobP: 0, jobDone: false, job: 0, scen: 0, gateAt: 0,
     form: { name: '', email: '', message: '', consent: false }, errors: { name: '', email: '', message: '', consent: '' }, sent: false, tried: false };
   heroRef = (el) => { if (el) this._heroEl = el; };
@@ -684,6 +682,7 @@ class Component extends DCLogic {
       const el = getEl(); if (el && el !== net.c) net.bind(el);
       if (!net.c || !net.c.isConnected) return;
       const rr = net.c.getBoundingClientRect(); if (rr.width !== net.W || rr.height !== net.H) net.fit();
+      if (rr.bottom < 0 || rr.top > window.innerHeight) return;
       PAL = window.HYPHA_THEME.pal(); COL = { live: PAL.live, failed: PAL.failed, recovering: PAL.rec };
       const ctx = net.ctx, W = net.W, H = net.H; ctx.clearRect(0, 0, W, H); ctx.lineWidth = 1;
       if (opts.before) opts.before(ctx, W, H, now);
@@ -726,17 +725,50 @@ class Component extends DCLogic {
     return net;
   }
 
-  setTab(k, e) {
+  // Scroll to a section (or an id inside one). The tab lights up at once and stays lit while the page travels.
+  setTab(k, e, instant) {
     if (e && e.preventDefault) e.preventDefault();
-    if (!this.TABS.some(t => t[0] === k)) return;
-    this.setState({ tab: k }); window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    const el = document.getElementById(k); if (!el) return;
+    const sec = el.closest('[data-screen-label]'); if (sec) this.setActive(sec.id);
+    const how = instant ? { behavior: 'instant' } : {};
+    this._moving = true;
+    // Far away: skip most of the distance and glide only the last stretch, so every tab feels equally quick.
+    const vh = window.innerHeight, target = k === 'home' ? 0 : el.getBoundingClientRect().top + window.scrollY, dist = target - window.scrollY;
+    if (!instant && Math.abs(dist) > vh * 1.5) window.scrollTo({ top: target - Math.sign(dist) * vh * .8, behavior: 'instant' });
+    if (k === 'home') window.scrollTo(Object.assign({ top: 0 }, how)); else el.scrollIntoView(how);
     try { history.replaceState(null, '', '#' + k); } catch (err) {}
-    this.onEnter(k);
+    // Hold that tab until the page arrives, the visitor scrolls for themselves, or 4 seconds pass.
+    const t0 = Date.now(); clearInterval(this._settle);
+    this._settle = setInterval(() => {
+      const nav = document.querySelector('nav'), root = document.documentElement;
+      const there = k === 'home' ? window.scrollY < 2 : Math.abs(el.getBoundingClientRect().top - nav.offsetHeight) < 4 || window.scrollY + window.innerHeight >= root.scrollHeight - 2;
+      if (there || Date.now() - t0 > 4000) this.arrive();
+    }, 80);
   }
-  onEnter(k) {
-    if (k === 'have' || k === 'heal' || k === 'jobs' || k === 'more') this.replay();
-    if (k === 'security') this.runGates();
+  arrive = () => { if (!this._moving) return; clearInterval(this._settle); this._moving = false; this.spy(); };
+  setActive(k) {
+    if (k === this._active) return; this._active = k; this.setState({ tab: k });
+    // keep the lit tab in view in the phone's swipeable row
+    const row = document.querySelector('[data-tabs]'), b = row && row.querySelectorAll('[data-tab]')[this.TABS.findIndex(t => t[0] === k)];
+    if (b && row.scrollWidth > row.clientWidth) row.scrollTo({ left: b.offsetLeft - row.offsetLeft - (row.clientWidth - b.offsetWidth) / 2 });
   }
+  // On scroll: light the tab for the section being read, and start each section's animation the first time it is seen.
+  spy = () => {
+    const nav = document.querySelector('nav'), navH = nav ? nav.offsetHeight : 0, vh = window.innerHeight, root = document.documentElement;
+    if (navH !== this._navH) { this._navH = navH; root.style.scrollPaddingTop = (navH - 1) + 'px'; }
+    if (this._moving) return;
+    let k = 'home'; const line = navH + (vh - navH) * .35;
+    this.TABS.forEach(([id]) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= line) k = id; });
+    if (window.scrollY > 0 && window.scrollY + vh >= root.scrollHeight - 4) k = this.TABS[this.TABS.length - 1][0];
+    if (k !== this._active) { this.setActive(k); try { history.replaceState(null, '', '#' + k); } catch (err) {} }
+    this._played = this._played || {};
+    document.querySelectorAll('[data-play]').forEach(el => {
+      const key = el.getAttribute('data-play'), r = el.getBoundingClientRect();
+      if (this._played[key] || r.top > vh * .7 || r.bottom < navH) return;
+      this._played[key] = true; if (key === 'security') this.runGates(); else this.replay(key);
+    });
+  };
+  onHash = () => { const h = location.hash.slice(1); this.setTab(this.OLD[h] || h); };
   componentDidMount() {
     let h = (location.hash || '').slice(1); h = this.OLD[h] || h;
     if (!window.HYPHA_DATA) this._w = setInterval(() => { if (window.HYPHA_DATA) { clearInterval(this._w); this.forceUpdate(); } }, 50);
@@ -776,9 +808,15 @@ class Component extends DCLogic {
     const loop = () => { cancelAnimationFrame(this._raf); const now = performance.now(); last = now; [this.hero, this.con, this.heal].forEach(n => n && n.draw(now)); this._raf = requestAnimationFrame(loop); };
     this._raf = requestAnimationFrame(loop);
     this._wd = setInterval(() => { if (performance.now() - last > 60) loop(); }, 33);
-    if (this.TABS.some(t => t[0] === h)) { this.setState({ tab: h }); this.onEnter(h); } else this.replay();
+    this.spy();
+    if (h && h !== 'home') {
+      // Opened on a section link: go there, and correct once if late fonts moved things before the visitor scrolled.
+      this.setTab(h, null, true); const y = window.scrollY;
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (Math.abs(window.scrollY - y) < 2) this.setTab(h, null, true); });
+    }
+    window.addEventListener('scroll', this.spy, { passive: true }); ['wheel', 'touchmove'].forEach(ev => window.addEventListener(ev, this.arrive, { passive: true })); window.addEventListener('resize', this.spy); window.addEventListener('hashchange', this.onHash);
   }
-  componentWillUnmount() { [this._w, this._wd, this._a, this._jp, this._g].forEach(clearInterval); cancelAnimationFrame(this._raf); (this._to || []).forEach(clearTimeout); }
+  componentWillUnmount() { [this._w, this._wd, this._jp, this._g, this._settle].concat(Object.values(this._anim || {})).forEach(clearInterval); window.removeEventListener('scroll', this.spy); ['wheel', 'touchmove'].forEach(ev => window.removeEventListener(ev, this.arrive)); window.removeEventListener('resize', this.spy); window.removeEventListener('hashchange', this.onHash); cancelAnimationFrame(this._raf); (this._to || []).forEach(clearTimeout); }
   pushLog(t, kind) { this.setState(s => ({ log: s.log.concat([(kind || '') + t]).slice(-4) })); }
   later(fn, ms) { this._to = this._to || []; this._to.push(setTimeout(fn, ms)); }
   spot() {
@@ -814,29 +852,27 @@ class Component extends DCLogic {
     const s = this.scenData[this.state.scen], end = s.stop < 0 ? 5 : s.stop + 1;
     this._g = setInterval(() => { const a = this.state.gateAt + 1; this.setState({ gateAt: a }); if (a >= end) clearInterval(this._g); }, 650);
   }
-  replay() {
-    clearInterval(this._a); const t0 = Date.now(); this.setState({ t: 0 });
-    this._a = setInterval(() => { const t = Math.min(1, (Date.now() - t0) / 1600); this.setState({ t: 1 - Math.pow(1 - t, 3) }); if (t >= 1) clearInterval(this._a); }, 30);
+  replay(key) {
+    const a = this._anim = this._anim || {}, k = 't_' + key; clearInterval(a[key]);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return this.setState({ [k]: 1 });
+    const t0 = Date.now(); this.setState({ [k]: 0 });
+    a[key] = setInterval(() => { const t = Math.min(1, (Date.now() - t0) / 1600); this.setState({ [k]: 1 - Math.pow(1 - t, 3) }); if (t >= 1) clearInterval(a[key]); }, 30);
   }
   fmt(v, d) { return d ? v.toFixed(d) : Math.round(v).toLocaleString('en-US'); }
   counter(c, t) { const v = c.to * t; return { label: c.label, v: (c.pre || '') + (c.short ? Math.round(v / 1e6) + 'M' : this.fmt(v, c.d)) + (c.suf || '') }; }
   bar(x, t) { return { label: x.label, v: (x.v * t).toFixed(x.d || 0) + x.unit, w: (x.v / x.max * 100 * t).toFixed(1) + '%', color: x.color, vcolor: x.vcolor || x.color }; }
   renderVals() {
     const D = window.HYPHA_DATA || { os: [], systems: [], does: [], why: [], pillars: [], papers: [{}], values: [] };
-    const st = this.state, t = st.t, pad = i => String(i + 1).padStart(2, '0');
+    const st = this.state, t = st.t_more, pad = i => String(i + 1).padStart(2, '0');
     const pill = (on) => ({ bg: on ? 'var(--accent-bg)' : 'transparent', fg: on ? 'var(--on-accent)' : 'var(--fg-soft)', border: on ? 'var(--accent-bg)' : 'var(--line-strong)' });
     const b = this.benches[st.bench], P = D.papers[st.paper] || {};
     const form = window.HYPHA_FORM ? window.HYPHA_FORM(this) : {};
-    const ti = this.TABS.findIndex(x => x[0] === st.tab), cur = this.TABS[ti], nx = this.TABS[ti + 1], pv = this.TABS[ti - 1];
-    const show = {}; this.TABS.forEach(([k]) => { show[k] = k === st.tab ? 'block' : 'none'; });
     const healthy = (this.healNodes || []).filter(n => n.status === 'live').length;
     const job = this.jobsData[st.job], scen = this.scenData[st.scen], gEnd = scen.stop < 0 ? 5 : scen.stop + 1, gDone = st.gateAt >= gEnd;
     const vTone = scen.kind === 'ok' ? 'var(--accent)' : scen.kind === 'redirect' ? 'var(--recover)' : 'var(--warn)';
     return Object.assign({
-      show, tabs: this.TABS.map(([k, l]) => ({ label: l, onClick: (e) => this.setTab(k, e), bg: k === st.tab ? 'var(--accent-bg)' : 'transparent', fg: k === st.tab ? 'var(--on-accent)' : 'var(--muted)', border: k === st.tab ? 'var(--accent-bg)' : 'var(--line)' })),
+      tabs: this.TABS.map(([k, l]) => ({ label: l, current: k === st.tab ? 'true' : 'false', onClick: (e) => this.setTab(k, e), bg: k === st.tab ? 'var(--accent-bg)' : 'transparent', fg: k === st.tab ? 'var(--on-accent)' : 'var(--muted)', border: k === st.tab ? 'var(--accent-bg)' : 'var(--line)' })),
       goHome: (e) => this.setTab('home', e), goContact: (e) => this.setTab('contact', e), goStory: (e) => this.setTab('have', e),
-      nextLabel: nx ? nx[1] : '', nextPrompt: cur ? cur[2] : '', nextVis: nx ? 'visible' : 'hidden', goNext: () => nx && this.setTab(nx[0]),
-      prevLabel: pv ? pv[1] : '', prevVis: pv ? 'visible' : 'hidden', goPrev: () => pv && this.setTab(pv[0]),
       toggleTheme: () => this.setState({ theme: window.HYPHA_THEME.set(st.theme === 'light' ? 'dark' : 'light') }),
       themeIcon: st.theme === 'light' ? '☾' : '☀', themeLabel: st.theme === 'light' ? 'Dark' : 'Light',
       themeAria: st.theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode',
@@ -853,7 +889,7 @@ class Component extends DCLogic {
         { label: 'Big card alone', v: 48, max: 64, unit: ' GB', color: 'var(--dim)', vcolor: 'var(--muted)' },
         { label: 'Small card alone', v: 12, max: 64, unit: ' GB', color: 'var(--dim)', vcolor: 'var(--muted)' },
         { label: 'Both together, with HYPHA', v: 60, max: 64, unit: ' GB', color: 'var(--accent)' }
-      ].map(x => this.bar(x, t)),
+      ].map(x => this.bar(x, st.t_have)),
 
       unplug: () => this.unplug(), healthyCount: healthy, healthColor: healthy === 6 ? 'var(--accent)' : 'var(--warn)',
       jobW: st.jobP.toFixed(1) + '%',
@@ -863,10 +899,10 @@ class Component extends DCLogic {
         return { n: pad(i), k, body, bg: on ? 'var(--panel-sel)' : 'transparent', op: on ? 1 : past ? .8 : .5,
           numColor: on ? (i === 1 ? 'var(--warn)' : 'var(--accent)') : 'var(--dim)', color: on ? 'var(--fg)' : 'var(--fg-soft)' };
       }),
-      marathon: [{ label: 'hours non-stop', to: 59 }, { label: 'crashes', to: 0 }, { label: 'people needed to step in', to: 0 }].map(c => this.counter(c, t)),
+      marathon: [{ label: 'hours non-stop', to: 59 }, { label: 'crashes', to: 0 }, { label: 'people needed to step in', to: 0 }].map(c => this.counter(c, st.t_heal)),
 
-      jobs: this.jobsData.map((j, i) => ({ n: pad(i), k: j.k, who: j.who, onClick: () => { this.setState({ job: i }); this.replay(); }, bg: i === st.job ? 'var(--panel-sel)' : 'transparent', fg: i === st.job ? 'var(--accent)' : 'var(--fg-soft)' })),
-      job, jobCounters: job.counters.map(c => this.counter(c, t)),
+      jobs: this.jobsData.map((j, i) => ({ n: pad(i), k: j.k, who: j.who, onClick: () => { this.setState({ job: i }); this.replay('jobs'); }, bg: i === st.job ? 'var(--panel-sel)' : 'transparent', fg: i === st.job ? 'var(--accent)' : 'var(--fg-soft)' })),
+      job, jobCounters: job.counters.map(c => this.counter(c, st.t_jobs)),
 
       scens: this.scenData.map((s, i) => Object.assign({ k: s.k, onClick: () => { this.setState({ scen: i }); this.later(() => this.runGates(), 0); } }, pill(i === st.scen))),
       gates: this.gateData.map(([k, q], i) => {
@@ -882,10 +918,10 @@ class Component extends DCLogic {
       verdictFg: gDone ? (scen.kind === 'ok' ? 'var(--on-accent)' : vTone) : 'var(--muted)',
       keeps: this.keepData,
 
-      jumps: [['Verified results', 'results'], ['White papers', 'papers'], ['How it works', 'how']].map(([k, id]) => ({ k, onClick: () => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth' }); } })),
+      jumps: [['Verified results', 'results'], ['White papers', 'papers'], ['How it works', 'how']].map(([k, id]) => ({ k, onClick: () => this.setTab(id) })),
       does: D.does.map((d, i) => ({ n: pad(i), text: d.text })), why: D.why, values: D.values, os: D.os,
-      benches: this.benches.map((x, i) => ({ k: x.k, bg: i === st.bench ? 'var(--bg)' : 'transparent', fg: i === st.bench ? 'var(--accent)' : 'var(--on-accent)', onClick: () => { this.setState({ bench: i }); this.replay(); } })),
-      bench: b, replay: () => this.replay(),
+      benches: this.benches.map((x, i) => ({ k: x.k, bg: i === st.bench ? 'var(--bg)' : 'transparent', fg: i === st.bench ? 'var(--accent)' : 'var(--on-accent)', onClick: () => { this.setState({ bench: i }); this.replay('more'); } })),
+      bench: b, replay: () => this.replay('more'),
       counters: b.counters.map(c => ({ label: c.label, v: (c.pre || '') + this.fmt(c.to * t, c.d) + (c.suf || '') })),
       bars: (b.bars || []).map(x => ({ label: x.label, v: (x.v * t).toFixed(x.d || 0) + x.unit, w: (x.v / x.max * 100 * t).toFixed(1) + '%', color: x.dim ? 'var(--dim)' : 'var(--accent)' })),
       pillars: D.pillars.map((p, i) => ({ n: pad(i), k: p.k, body: p.body, active: i === st.pillar, isOS: p.k === 'OS Independent', color: i === st.pillar ? 'var(--fg)' : 'var(--dim)', numColor: i === st.pillar ? 'var(--accent)' : 'var(--dim)', onClick: () => this.state.pillar !== i && this.setState({ pillar: i }) })),

@@ -179,6 +179,12 @@ html{scroll-behavior:smooth}*{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:'Bricolage Grotesque',sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-decoration:none}a:hover{color:var(--fg)}
 input,textarea,button{font:inherit;color:inherit}
+/* Scrolling settles on a section: at its top, or at its end when it is taller than the screen. Short sections fill the screen. */
+html{scroll-snap-type:y mandatory}
+[data-screen-label]{position:relative;box-sizing:border-box;min-height:calc(100vh - var(--nav-h,60px));min-height:calc(100svh - var(--nav-h,60px));align-content:center;scroll-snap-align:start}
+[data-screen-label]:not(#contact)::after{content:'';position:absolute;left:0;bottom:0;width:1px;height:1px;scroll-snap-align:end}
+#home{scroll-margin-top:200px}
+footer{scroll-snap-align:end}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (max-width:640px){nav{gap:10px!important;padding:10px 20px!important}[data-nav-right]{display:contents!important}[data-tabs]{order:3;width:100%;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}[data-tabs]::-webkit-scrollbar{display:none}[data-tab]{flex:none}[data-gates]{grid-template-columns:1fr!important;gap:12px!important}[data-gate]{flex-direction:row!important;align-items:center!important;text-align:left!important;gap:14px!important}[data-gate]>span:first-child{width:40px!important;height:40px!important;flex:none;font-size:15px!important}[data-gate-k]{width:86px;flex:none}[data-gate-line]{display:none}}
 </style>
@@ -725,27 +731,52 @@ class Component extends DCLogic {
     return net;
   }
 
-  // Scroll to a section (or an id inside one). The tab lights up at once and stays lit while the page travels.
-  setTab(k, e, instant) {
+  // Scroll to a section (or an id inside one), to its top or, with opt.end, its last screenful.
+  // The tab lights up at once and stays lit until the page arrives.
+  setTab(k, e, opt) {
     if (e && e.preventDefault) e.preventDefault();
     const el = document.getElementById(k); if (!el) return;
     const sec = el.closest('[data-screen-label]'); if (sec) this.setActive(sec.id);
-    const how = instant ? { behavior: 'instant' } : {};
-    this._moving = true;
-    // Far away: skip most of the distance and glide only the last stretch, so every tab feels equally quick.
-    const vh = window.innerHeight, target = k === 'home' ? 0 : el.getBoundingClientRect().top + window.scrollY, dist = target - window.scrollY;
-    if (!instant && Math.abs(dist) > vh * 1.5) window.scrollTo({ top: target - Math.sign(dist) * vh * .8, behavior: 'instant' });
-    if (k === 'home') window.scrollTo(Object.assign({ top: 0 }, how)); else el.scrollIntoView(how);
+    const root = document.documentElement, o = opt || {};
+    const target = () => {
+      const r = el.getBoundingClientRect(), vh = window.innerHeight, navH = document.querySelector('nav').offsetHeight - 1;
+      const top = k === 'home' ? 0 : r.top + window.scrollY - navH;
+      return Math.max(0, Math.min(root.scrollHeight - vh, o.end ? Math.max(top, r.bottom + window.scrollY - vh) : top));
+    };
+    this._moving = true; root.style.scrollSnapType = 'none'; // snapping would fight the glide; arrive() turns it back on
     try { history.replaceState(null, '', '#' + k); } catch (err) {}
-    // Hold that tab until the page arrives, the visitor scrolls for themselves, or 4 seconds pass.
-    const t0 = Date.now(); clearInterval(this._settle);
-    this._settle = setInterval(() => {
-      const nav = document.querySelector('nav'), root = document.documentElement;
-      const there = k === 'home' ? window.scrollY < 2 : Math.abs(el.getBoundingClientRect().top - nav.offsetHeight) < 4 || window.scrollY + window.innerHeight >= root.scrollHeight - 2;
-      if (there || Date.now() - t0 > 4000) this.arrive();
-    }, 80);
+    const to = (y) => window.scrollTo({ top: y, behavior: 'instant' }), vh = window.innerHeight;
+    let from = window.scrollY; const dist = target() - from, t0 = performance.now(), ms = 450;
+    clearInterval(this._glide);
+    if (o.instant || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { to(target()); return this.arrive(); }
+    // Far away: skip most of the distance and glide only the last stretch, so every tab feels equally quick.
+    if (Math.abs(dist) > vh * 1.5) from = target() - Math.sign(dist) * vh * .8;
+    // Own glide: the browser's smooth scroll can wait a second before it starts.
+    this._glide = setInterval(() => {
+      const p = Math.min(1, (performance.now() - t0) / ms), y = target();
+      to(from + (y - from) * (1 - Math.pow(1 - p, 3)));
+      if (p >= 1) this.arrive();
+    }, 12);
   }
-  arrive = () => { if (!this._moving) return; clearInterval(this._settle); this._moving = false; this.spy(); };
+  // Mouse wheel and trackpad: inside a section scroll freely; at its edge, one push carries on to the next section.
+  onWheel = (e) => {
+    const now = Date.now(), quiet = now - (this._wheelAt || 0) > 150; this._wheelAt = now;
+    if (this._held) {
+      // Swallow the rest of the push that started the move (trackpads keep coasting).
+      if (this._moving || (!quiet && now - this._arrived < 700)) { e.preventDefault(); return; }
+      this._held = false;
+    }
+    this.arrive();
+    if (e.ctrlKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    const box = e.target.closest && e.target.closest('textarea'); if (box && box.scrollHeight > box.clientHeight) return;
+    const vh = window.innerHeight, navH = document.querySelector('nav').offsetHeight, mid = navH + (vh - navH) / 2, down = e.deltaY > 0;
+    const i = this.TABS.findIndex(([id]) => { const r = document.getElementById(id).getBoundingClientRect(); return r.top <= mid && r.bottom > mid; });
+    const next = i < 0 ? null : this.TABS[i + (down ? 1 : -1)]; if (!next) return;
+    const r = document.getElementById(this.TABS[i][0]).getBoundingClientRect();
+    if (down ? r.bottom > vh + 4 : r.top < navH - 4) return;
+    e.preventDefault(); this._held = true; this.setTab(next[0], null, { end: !down });
+  };
+  arrive = () => { if (!this._moving) return; clearInterval(this._glide); this._moving = false; this._arrived = Date.now(); document.documentElement.style.scrollSnapType = ''; this.spy(); };
   setActive(k) {
     if (k === this._active) return; this._active = k; this.setState({ tab: k });
     // keep the lit tab in view in the phone's swipeable row
@@ -755,7 +786,7 @@ class Component extends DCLogic {
   // On scroll: light the tab for the section being read, and start each section's animation the first time it is seen.
   spy = () => {
     const nav = document.querySelector('nav'), navH = nav ? nav.offsetHeight : 0, vh = window.innerHeight, root = document.documentElement;
-    if (navH !== this._navH) { this._navH = navH; root.style.scrollPaddingTop = (navH - 1) + 'px'; }
+    if (navH !== this._navH) { this._navH = navH; root.style.scrollPaddingTop = (navH - 1) + 'px'; root.style.setProperty('--nav-h', (navH - 1) + 'px'); }
     if (this._moving) return;
     let k = 'home'; const line = navH + (vh - navH) * .35;
     this.TABS.forEach(([id]) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= line) k = id; });
@@ -811,12 +842,12 @@ class Component extends DCLogic {
     this.spy();
     if (h && h !== 'home') {
       // Opened on a section link: go there, and correct once if late fonts moved things before the visitor scrolled.
-      this.setTab(h, null, true); const y = window.scrollY;
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (Math.abs(window.scrollY - y) < 2) this.setTab(h, null, true); });
+      this.setTab(h, null, { instant: true }); const y = window.scrollY;
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (Math.abs(window.scrollY - y) < 2) this.setTab(h, null, { instant: true }); });
     }
-    window.addEventListener('scroll', this.spy, { passive: true }); ['wheel', 'touchmove'].forEach(ev => window.addEventListener(ev, this.arrive, { passive: true })); window.addEventListener('resize', this.spy); window.addEventListener('hashchange', this.onHash);
+    window.addEventListener('scroll', this.spy, { passive: true }); window.addEventListener('touchmove', this.arrive, { passive: true }); window.addEventListener('wheel', this.onWheel, { passive: false }); window.addEventListener('resize', this.spy); window.addEventListener('hashchange', this.onHash);
   }
-  componentWillUnmount() { [this._w, this._wd, this._jp, this._g, this._settle].concat(Object.values(this._anim || {})).forEach(clearInterval); window.removeEventListener('scroll', this.spy); ['wheel', 'touchmove'].forEach(ev => window.removeEventListener(ev, this.arrive)); window.removeEventListener('resize', this.spy); window.removeEventListener('hashchange', this.onHash); cancelAnimationFrame(this._raf); (this._to || []).forEach(clearTimeout); }
+  componentWillUnmount() { [this._w, this._wd, this._jp, this._g, this._glide].concat(Object.values(this._anim || {})).forEach(clearInterval); window.removeEventListener('scroll', this.spy); window.removeEventListener('touchmove', this.arrive); window.removeEventListener('wheel', this.onWheel); window.removeEventListener('resize', this.spy); window.removeEventListener('hashchange', this.onHash); cancelAnimationFrame(this._raf); (this._to || []).forEach(clearTimeout); }
   pushLog(t, kind) { this.setState(s => ({ log: s.log.concat([(kind || '') + t]).slice(-4) })); }
   later(fn, ms) { this._to = this._to || []; this._to.push(setTimeout(fn, ms)); }
   spot() {

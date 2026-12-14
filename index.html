@@ -29,6 +29,7 @@ body { transition: background-color .25s ease, color .25s ease; }
 <script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"vendor/react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"vendor/react-dom.production.min.js"};</script>
 <script src="js/dc-runtime.js"></script>
 <script src="js/hypha-data.js"></script>
+<script src="js/hero.js"></script>
 
 </head>
 <body>
@@ -179,12 +180,52 @@ html{scroll-behavior:smooth}*{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:'Bricolage Grotesque',sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-decoration:none}a:hover{color:var(--fg)}
 input,textarea,button{font:inherit;color:inherit}
-/* Scrolling settles on a section: at its top, or at its end when it is taller than the screen. Short sections fill the screen. */
-html{scroll-snap-type:y mandatory}
-[data-screen-label]{position:relative;box-sizing:border-box;min-height:calc(100vh - var(--nav-h,60px));min-height:calc(100svh - var(--nav-h,60px));align-content:center;scroll-snap-align:start}
-[data-screen-label]:not(#contact)::after{content:'';position:absolute;left:0;bottom:0;width:1px;height:1px;scroll-snap-align:end}
+/* Short sections fill the screen. */
+[data-screen-label]{position:relative;box-sizing:border-box;min-height:calc(100vh - var(--nav-h,60px));min-height:calc(100svh - var(--nav-h,60px));align-content:center}
 #home{scroll-margin-top:200px}
-footer{scroll-snap-align:end}
+/* Know more: three rows that open and close */
+#more{min-height:0}
+[data-fold]>h3{margin:0 auto;max-width:1320px;padding:0 clamp(20px,4vw,48px)}
+[data-fold]>h3>button{cursor:pointer;width:100%;display:flex;align-items:center;gap:8px 24px;padding:24px 0;border:0;border-top:1px solid var(--line-strong);background:transparent;color:var(--fg);text-align:left;font-weight:500;transition:color .2s}
+[data-fold]>h3>button:hover{color:var(--accent)}
+[data-fold]:last-of-type>h3>button[aria-expanded=false]{border-bottom:1px solid var(--line-strong)}
+[data-fold]>h3>button>span{font-size:clamp(24px,2.8vw,36px);letter-spacing:-.03em;line-height:1.1}
+[data-fold]>h3 small{font-size:17px;font-weight:400;color:var(--muted);flex:1}
+[data-fold]>h3 b{font:400 30px/1 'JetBrains Mono',monospace;color:var(--accent)}
+@media (max-width:640px){[data-fold]>h3>button{flex-wrap:wrap}[data-fold]>h3>button>span{flex:1}[data-fold]>h3 small{order:3;flex:1 0 100%}}
+@media (prefers-reduced-motion:no-preference){[data-panel]{animation:unfold .35s ease}@keyframes unfold{from{opacity:0;transform:translateY(-10px)}}}
+h1.grown{color:transparent!important}
+/* HYPHA sits at the centre of the mesh: right of the text, or above it on phones */
+[data-word]{position:absolute;left:75.5%;top:50%;transform:translate(-50%,-50%);font-size:clamp(88px,10.5vw,170px)}
+[data-hero]>p{max-width:min(640px,46vw)!important}
+@media (max-width:899px){[data-word]{left:50%;top:27%;font-size:clamp(64px,21vw,150px)}[data-hero]{justify-content:flex-end!important}[data-hero]>p{max-width:640px!important}}
+/* Scroll-driven demos: the stage holds still while --pin screens of scrolling play it. Only where it fits; see fitPins(). */
+[data-pin].pinned{height:calc(100svh - var(--nav-h,60px) + var(--pin)*100vh)}
+.pinned>[data-stage]{position:sticky;top:var(--nav-h,60px);min-height:calc(100svh - var(--nav-h,60px));justify-content:center;padding-top:24px!important;padding-bottom:24px!important}
+.pinned [data-cv]{height:clamp(170px,calc(100svh - 475px),360px)!important}
+@media (max-height:800px){.pinned>[data-stage]{gap:18px!important;padding-top:14px!important;padding-bottom:14px!important}.pinned [data-stage] h2{font-size:clamp(28px,5.4vh,42px)!important}.pinned [data-stage]>div:first-child{gap:8px!important;max-width:none!important}.pinned [data-stage]>div:first-child>p{font-size:17px!important}.pinned [data-cv]{height:clamp(170px,calc(100svh - 400px),360px)!important}}
+/* Plays once, the first time it is seen */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em .05em .16em;margin:-.06em -.05em -.16em}
+.w>i{display:inline-block;font-style:normal}
+[data-trace]{position:relative}
+[data-fan]{overflow:hidden}
+[data-trace]>i{position:absolute;background:var(--accent);z-index:1}
+[data-trace]>i:nth-of-type(1){left:0;top:0;width:100%;height:2px;transform-origin:0 50%}
+[data-trace]>i:nth-of-type(2){right:0;top:0;width:2px;height:100%;transform-origin:50% 0}
+[data-trace]>i:nth-of-type(3){left:0;bottom:0;width:100%;height:2px;transform-origin:100% 50%}
+[data-trace]>i:nth-of-type(4){left:0;top:0;width:2px;height:100%;transform-origin:50% 100%}
+@media (prefers-reduced-motion:no-preference){
+.anim .w>i{transform:translateY(125%)}
+.anim .in .w>i{transform:none;transition:transform .8s cubic-bezier(.16,1,.3,1) calc(var(--i)*65ms)}
+.anim [data-trace]>i:nth-of-type(odd){transform:scaleX(0)}.anim [data-trace]>i:nth-of-type(even){transform:scaleY(0)}
+.anim [data-trace].in>i{transform:none!important;transition:transform .38s ease-in-out}
+.anim [data-trace].in>i:nth-of-type(2){transition-delay:.35s}.anim [data-trace].in>i:nth-of-type(3){transition-delay:.7s}.anim [data-trace].in>i:nth-of-type(4){transition-delay:1.05s}
+.anim [data-trace] div>span{opacity:0}.anim [data-trace].in div>span{opacity:1;transition:opacity .6s ease 1.3s}
+.anim [data-fan] button{transform:translateY(calc(var(--n)*-100%)) rotate(calc(var(--n)*-.5deg))}
+.anim [data-fan]:not(.in) button:not(:first-of-type){opacity:0}
+.anim [data-fan].in button{transform:none;transition:transform .7s cubic-bezier(.16,1,.3,1) calc(var(--n)*45ms),opacity .3s ease calc(var(--n)*45ms)}
+}
+[data-fan] button:nth-of-type(1){--n:0}[data-fan] button:nth-of-type(2){--n:1}[data-fan] button:nth-of-type(3){--n:2}[data-fan] button:nth-of-type(4){--n:3}[data-fan] button:nth-of-type(5){--n:4}[data-fan] button:nth-of-type(6){--n:5}[data-fan] button:nth-of-type(7){--n:6}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (max-width:640px){nav{gap:10px!important;padding:10px 20px!important}[data-nav-right]{display:contents!important}[data-tabs]{order:3;width:100%;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}[data-tabs]::-webkit-scrollbar{display:none}[data-tab]{flex:none}[data-gates]{grid-template-columns:1fr!important;gap:12px!important}[data-gate]{flex-direction:row!important;align-items:center!important;text-align:left!important;gap:14px!important}[data-gate]>span:first-child{width:40px!important;height:40px!important;flex:none;font-size:15px!important}[data-gate-k]{width:86px;flex:none}[data-gate-line]{display:none}}
 </style>
@@ -206,8 +247,8 @@ footer{scroll-snap-align:end}
   <div id="home" data-screen-label="home" style="">
   <header id="top" style="position:relative;height:calc(100vh - 64px);min-height:560px;overflow:hidden;border-bottom:1px solid var(--line)">
     <canvas data-net="hero" ref="{{ heroRef }}" style="position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;display:block"></canvas>
-    <div style="position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:48px clamp(20px,4vw,48px) clamp(56px,7vw,88px)">
-      <h1 style="margin:0;font-size:clamp(80px,14vw,200px);line-height:.85;letter-spacing:-0.05em;font-weight:700">HYPHA</h1>
+    <div data-hero style="position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:48px clamp(20px,4vw,48px) clamp(56px,7vw,88px)">
+      <h1 data-word style="margin:0;line-height:.85;letter-spacing:-0.05em;font-weight:700">HYPHA</h1>
       <p style="margin:0;font-size:clamp(28px,3.6vw,48px);line-height:1.08;letter-spacing:-0.03em;font-weight:500;max-width:640px">Your computers can do more, together.</p>
       <p style="margin:0;font-size:clamp(18px,2vw,22px);line-height:1.45;color:var(--fg-soft);max-width:520px">HYPHA joins the computers you already own into one, like fungus linking trees in a forest.</p>
       <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
@@ -233,10 +274,11 @@ footer{scroll-snap-align:end}
 
   <!-- ============ CHAPTER 1 · USE WHAT YOU HAVE ============ -->
   <div id="have" data-screen-label="have" style="border-top:1px solid var(--line)">
-  <section style="padding:clamp(56px,7vw,88px) clamp(20px,4vw,48px) 48px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:36px">
+  <div data-pin="have" style="--pin:.9">
+  <section data-stage data-play="fleet" style="padding:clamp(56px,7vw,88px) clamp(20px,4vw,48px) 48px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:36px">
     <div style="display:flex;flex-direction:column;gap:14px;max-width:820px">
       <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">1 · Use what you have</span>
-      <h2 style="margin:0;font-size:clamp(34px,4.6vw,60px);font-weight:500;letter-spacing:-0.04em;line-height:1.02">You already own the computing power you need.</h2>
+      <h2 data-rise style="margin:0;font-size:clamp(34px,4.6vw,60px);font-weight:500;letter-spacing:-0.04em;line-height:1.02"><span class="w"><i style="--i:0">You</i></span> <span class="w"><i style="--i:1">already</i></span> <span class="w"><i style="--i:2">own</i></span> <span class="w"><i style="--i:3">the</i></span> <span class="w"><i style="--i:4">computing</i></span> <span class="w"><i style="--i:5">power</i></span> <span class="w"><i style="--i:6">you</i></span> <span class="w"><i style="--i:7">need.</i></span></h2>
       <p style="margin:0;font-size:19px;line-height:1.55;color:var(--fg-soft)">Most computers sit idle much of the day. HYPHA pools them into one. No new hardware needed.</p>
     </div>
 
@@ -249,15 +291,15 @@ footer{scroll-snap-align:end}
           </sc-for>
         </div>
         <div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:18px">
-          <span style="font-size:clamp(34px,3.6vw,48px);line-height:1;font-weight:500;letter-spacing:-0.03em;color:var(--accent);font-variant-numeric:tabular-nums">{{ fleetCount }} → 1</span>
-          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)">{{ fleetCount }} computers working as one</span>
+          <span style="font-size:clamp(34px,3.6vw,48px);line-height:1;font-weight:500;letter-spacing:-0.03em;color:var(--accent);font-variant-numeric:tabular-nums">{{ fleetFig }}</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)">{{ fleetLabel }}</span>
         </div>
       </div>
       <div style="flex:2 1 440px;min-width:0;display:flex;flex-direction:column">
-        <div style="position:relative;height:360px"><canvas data-net="console" ref="{{ consoleRef }}" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas></div>
+        <div data-cv style="position:relative;height:360px"><canvas data-net="console" ref="{{ consoleRef }}" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas></div>
         <div style="display:flex;flex-direction:column;gap:6px;margin:0 20px 20px">
           <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)">combined power</span>
-          <div style="display:flex;height:12px;gap:2px">
+          <div style="display:flex;height:12px;gap:2px;width:{{ fleetPower }}">
             <sc-for list="{{ fleet }}" as="f" hint-placeholder-count="3">
               <div style="flex-grow:{{ f.weight }};flex-basis:0;background:{{ f.seg }};border-radius:2px;transition:background .3s"></div>
             </sc-for>
@@ -266,6 +308,7 @@ footer{scroll-snap-align:end}
       </div>
     </div>
   </section>
+  </div>
 
   <section data-play="have" style="padding:48px clamp(20px,4vw,48px) clamp(56px,7vw,88px);max-width:1320px;margin:0 auto">
     <div style="border:1px solid var(--line-strong);background:var(--panel);padding:clamp(24px,3vw,40px);display:flex;flex-wrap:wrap;gap:40px;align-items:center;border-radius:4px">
@@ -288,10 +331,11 @@ footer{scroll-snap-align:end}
 
   <!-- ============ CHAPTER 2 · SELF-HEALING ============ -->
   <div id="heal" data-screen-label="heal" style="border-top:1px solid var(--line)">
-  <section style="padding:clamp(56px,7vw,88px) clamp(20px,4vw,48px) 48px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:36px">
+  <div data-pin="heal" style="--pin:1.4">
+  <section data-stage style="padding:clamp(56px,7vw,88px) clamp(20px,4vw,48px) 48px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:36px">
     <div style="display:flex;flex-direction:column;gap:14px;max-width:820px">
       <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">2 · It heals itself</span>
-      <h2 style="margin:0;font-size:clamp(34px,4.6vw,60px);font-weight:500;letter-spacing:-0.04em;line-height:1.02">When a computer fails, the work doesn't.</h2>
+      <h2 data-rise style="margin:0;font-size:clamp(34px,4.6vw,60px);font-weight:500;letter-spacing:-0.04em;line-height:1.02"><span class="w"><i style="--i:0">When</i></span> <span class="w"><i style="--i:1">a</i></span> <span class="w"><i style="--i:2">computer</i></span> <span class="w"><i style="--i:3">fails,</i></span> <span class="w"><i style="--i:4">the</i></span> <span class="w"><i style="--i:5">work</i></span> <span class="w"><i style="--i:6">doesn't.</i></span></h2>
       <p style="margin:0;font-size:19px;line-height:1.55;color:var(--fg-soft)">HYPHA moves the work to a healthy computer, automatically. Nothing is lost.</p>
     </div>
 
@@ -301,7 +345,7 @@ footer{scroll-snap-align:end}
           <span style="color:{{ healthColor }}">{{ healthyCount }} of 6 healthy</span>
           <button sc-camel-on-click="{{ unplug }}" style="cursor:pointer;border:1px solid var(--warn);background:transparent;color:var(--warn);border-radius:999px;padding:8px 14px;font-family:'JetBrains Mono',monospace;font-size:12px" style-hover="background:var(--warn);color:var(--bg)">⏻ Unplug one</button>
         </div>
-        <div style="position:relative;height:360px"><canvas data-net="heal" ref="{{ healRef }}" style="position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer"></canvas></div>
+        <div data-cv style="position:relative;height:360px"><canvas data-net="heal" ref="{{ healRef }}" style="position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer"></canvas></div>
         <div style="display:flex;flex-direction:column;gap:8px;padding:0 20px 20px">
           <div style="display:flex;justify-content:space-between;gap:12px;font-family:'JetBrains Mono',monospace;font-size:12px"><span style="color:var(--muted)">job progress</span><span style="color:var(--accent)">{{ jobLabel }}</span></div>
           <div style="height:12px;background:var(--track);border-radius:999px;overflow:hidden"><div style="height:12px;width:{{ jobW }};background:var(--accent);border-radius:999px;transition:width .12s linear"></div></div>
@@ -317,6 +361,7 @@ footer{scroll-snap-align:end}
       </div>
     </div>
   </section>
+  </div>
 
   <section data-play="heal" style="padding:48px clamp(20px,4vw,48px) clamp(56px,7vw,88px);max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
     <div style="display:flex;flex-direction:column;gap:12px;max-width:820px">
@@ -337,7 +382,7 @@ footer{scroll-snap-align:end}
   <section data-play="jobs" style="padding:clamp(56px,7vw,88px) clamp(20px,4vw,48px);max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:36px">
     <div style="display:flex;flex-direction:column;gap:14px;max-width:820px">
       <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">3 · Everyday jobs</span>
-      <h2 style="margin:0;font-size:clamp(34px,4.6vw,60px);font-weight:500;letter-spacing:-0.04em;line-height:1.02">Big jobs, finished sooner.</h2>
+      <h2 data-rise style="margin:0;font-size:clamp(34px,4.6vw,60px);font-weight:500;letter-spacing:-0.04em;line-height:1.02"><span class="w"><i style="--i:0">Big</i></span> <span class="w"><i style="--i:1">jobs,</i></span> <span class="w"><i style="--i:2">finished</i></span> <span class="w"><i style="--i:3">sooner.</i></span></h2>
       <p style="margin:0;font-size:19px;line-height:1.55;color:var(--fg-soft)">It works with the software you already use. Pick a job:</p>
     </div>
 
@@ -354,6 +399,9 @@ footer{scroll-snap-align:end}
             <div style="display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line-strong);padding-top:10px;min-width:0"><span style="font-size:clamp(30px,3.4vw,46px);line-height:1.05;font-weight:500;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;color:var(--accent);overflow-wrap:anywhere">{{ c.v }}</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)">{{ c.label }}</span></div>
           </sc-for>
         </div>
+        <sc-if value="{{ jobSource }}" hint-placeholder-val="{{ false }}">
+          <p style="margin:0;font-size:14px;color:var(--muted)">Source: <a href="{{ jobSource.u }}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;text-underline-offset:3px">{{ jobSource.t }}</a></p>
+        </sc-if>
       </div>
     </div>
   </section>
@@ -361,10 +409,11 @@ footer{scroll-snap-align:end}
 
   <!-- ============ CHAPTER 4 · SECURITY ============ -->
   <div id="security" data-screen-label="security" style="border-top:1px solid var(--line)">
-  <section data-play="security" style="padding:clamp(56px,7vw,88px) clamp(20px,4vw,48px) 48px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:36px">
+  <div data-pin="security" style="--pin:1.1">
+  <section data-stage data-play="security" style="padding:clamp(56px,7vw,88px) clamp(20px,4vw,48px) 48px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:36px">
     <div style="display:flex;flex-direction:column;gap:14px;max-width:820px">
       <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">4 · Safe by design</span>
-      <h2 style="margin:0;font-size:clamp(34px,4.6vw,60px);font-weight:500;letter-spacing:-0.04em;line-height:1.02">Being plugged in isn't enough.</h2>
+      <h2 data-rise style="margin:0;font-size:clamp(34px,4.6vw,60px);font-weight:500;letter-spacing:-0.04em;line-height:1.02"><span class="w"><i style="--i:0">Being</i></span> <span class="w"><i style="--i:1">plugged</i></span> <span class="w"><i style="--i:2">in</i></span> <span class="w"><i style="--i:3">isn't</i></span> <span class="w"><i style="--i:4">enough.</i></span></h2>
       <p style="margin:0;font-size:19px;line-height:1.55;color:var(--fg-soft)">Every computer must pass five checks before it gets any work.</p>
     </div>
 
@@ -377,7 +426,8 @@ footer{scroll-snap-align:end}
       </div>
       <div style="position:relative">
         <div data-gate-line style="position:absolute;left:10%;right:10%;top:27px;height:2px;background:var(--line-strong)"></div>
-        <div data-gate-line style="position:absolute;left:10%;top:27px;height:2px;width:{{ gateLine }};background:{{ gateLineColor }};transition:width .45s ease"></div>
+        <div data-gate-line style="position:absolute;left:10%;top:27px;height:2px;width:{{ gateLine }};background:{{ gateLineColor }};transition:{{ gateMove }}"></div>
+        <div data-gate-line aria-hidden="true" style="position:absolute;left:{{ gateToken }};top:28px;width:16px;height:16px;margin:-8px 0 0 -8px;background:var(--fg);transition:{{ gateMove }}"></div>
         <div data-gates style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;position:relative">
           <sc-for list="{{ gates }}" as="g" hint-placeholder-count="5">
             <div data-gate style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;min-width:0">
@@ -394,10 +444,12 @@ footer{scroll-snap-align:end}
       <span style="font-size:13px;color:var(--faint);margin-top:-12px">Example scenarios, to show how the checks work.</span>
     </div>
   </section>
+  </div>
 
   <section style="padding:48px clamp(20px,4vw,48px) clamp(56px,7vw,88px);max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
-    <h2 style="margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:500;letter-spacing:-0.03em;line-height:1.08">Your data stays with you.</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)">
+    <h2 data-rise style="margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:500;letter-spacing:-0.03em;line-height:1.08"><span class="w"><i style="--i:0">Your</i></span> <span class="w"><i style="--i:1">data</i></span> <span class="w"><i style="--i:2">stays</i></span> <span class="w"><i style="--i:3">with</i></span> <span class="w"><i style="--i:4">you.</i></span></h2>
+    <div data-trace style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)">
+      <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
       <sc-for list="{{ keeps }}" as="v" hint-placeholder-count="3">
         <div style="background:var(--bg);padding:30px;display:flex;flex-direction:column;gap:10px">
           <span style="font-size:clamp(34px,3.6vw,48px);line-height:1;font-weight:500;letter-spacing:-0.03em;color:var(--accent)">{{ v.fig }}</span>
@@ -410,25 +462,20 @@ footer{scroll-snap-align:end}
 
   <!-- ============ KNOW MORE ============ -->
   <div id="more" data-screen-label="more" style="border-top:1px solid var(--line)">
-  <section style="padding:clamp(56px,7vw,88px) clamp(20px,4vw,48px) 56px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
+  <section style="padding:clamp(56px,7vw,88px) clamp(20px,4vw,48px) 40px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
     <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">For the technical reader</span>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:end">
-      <h2 style="margin:0;font-size:clamp(40px,6vw,80px);font-weight:500;letter-spacing:-0.045em;line-height:.98">Know more</h2>
+      <h2 data-rise style="margin:0;font-size:clamp(40px,6vw,80px);font-weight:500;letter-spacing:-0.045em;line-height:.98"><span class="w"><i style="--i:0">Know</i></span> <span class="w"><i style="--i:1">more</i></span></h2>
       <p style="margin:0;font-size:19px;line-height:1.6;color:var(--fg-soft)">The verified benchmarks, white papers and architecture behind the story.</p>
-    </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <sc-for list="{{ jumps }}" as="j" hint-placeholder-count="3">
-        <button sc-camel-on-click="{{ j.onClick }}" style="cursor:pointer;border:1px solid var(--line-strong);background:transparent;border-radius:999px;padding:10px 16px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--fg-soft)" style-hover="border-color:var(--accent);color:var(--accent)">{{ j.k }} ↓</button>
-      </sc-for>
     </div>
   </section>
 
-  <section id="results" data-play="more" style="padding:80px clamp(20px,4vw,48px) clamp(56px,7vw,88px);background:var(--accent-bg);color:var(--on-accent)">
-    <div style="max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:32px">
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
-        <div style="display:flex;flex-direction:column;gap:10px"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase">01 / benchmark replay</span><h2 style="margin:0;font-size:clamp(36px,5vw,64px);font-weight:500;letter-spacing:-0.04em">Verified Results</h2></div>
-        <span style="font-family:'JetBrains Mono',monospace;font-size:12px">Pick a run, then replay it</span>
-      </div>
+  <div id="results" data-fold>
+    <h3><button type="button" aria-expanded="{{ fold.results.open }}" aria-controls="results-panel" sc-camel-on-click="{{ fold.results.toggle }}"><span>{{ fold.results.k }}</span><small>{{ fold.results.note }}</small><b aria-hidden="true">{{ fold.results.sign }}</b></button></h3>
+    <div id="results-panel" data-panel style="display:{{ fold.results.show }}">
+  <section data-play="more" style="padding:36px clamp(20px,4vw,48px) 44px;background:var(--accent-bg);color:var(--on-accent)">
+    <div style="max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:18px">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:12px">Pick a run, then replay it</span>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
         <sc-for list="{{ benches }}" as="b" hint-placeholder-count="7">
           <button sc-camel-on-click="{{ b.onClick }}" style="cursor:pointer;border:1px solid var(--on-accent);border-radius:999px;padding:9px 14px;font-size:14px;background:{{ b.bg }};color:{{ b.fg }}">{{ b.k }}</button>
@@ -460,13 +507,16 @@ footer{scroll-snap-align:end}
     </div>
   </section>
 
-  <section id="papers" style="padding:clamp(56px,7vw,88px) clamp(20px,4vw,48px) 72px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:32px">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:end">
-      <div style="display:flex;flex-direction:column;gap:14px"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">02 / white papers</span><h2 style="margin:0;font-size:clamp(36px,5vw,64px);font-weight:500;letter-spacing:-0.04em">White Papers</h2></div>
-      <p style="margin:0;font-size:19px;line-height:1.55;color:var(--fg-soft)">A practical, low cost path to distributed autonomy. Read one of the White Papers below to learn more about HYPHA.</p>
     </div>
+  </div>
+
+  <div id="papers" data-fold>
+    <h3><button type="button" aria-expanded="{{ fold.papers.open }}" aria-controls="papers-panel" sc-camel-on-click="{{ fold.papers.toggle }}"><span>{{ fold.papers.k }}</span><small>{{ fold.papers.note }}</small><b aria-hidden="true">{{ fold.papers.sign }}</b></button></h3>
+    <div id="papers-panel" data-panel style="display:{{ fold.papers.show }}">
+  <section style="padding:8px clamp(20px,4vw,48px) 56px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
+    <p style="margin:0;font-size:19px;line-height:1.55;color:var(--fg-soft);max-width:860px">A practical, low cost path to distributed autonomy. Read one of the White Papers below to learn more about HYPHA.</p>
     <div style="border:1px solid var(--line-strong);background:var(--panel);display:flex;flex-wrap:wrap">
-      <div style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;border-right:1px solid var(--line)">
+      <div data-fan style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;border-right:1px solid var(--line)">
         <sc-for list="{{ papers }}" as="p" hint-placeholder-count="7">
           <button sc-camel-on-click="{{ p.onClick }}" style="cursor:pointer;border:0;border-bottom:1px solid var(--line);padding:16px 20px;text-align:left;display:flex;gap:14px;font-size:15px;line-height:1.35;background:{{ p.bg }};color:{{ p.fg }}" style-hover="color:var(--accent)"><span style="font-family:'JetBrains Mono',monospace;font-size:11px;padding-top:3px">{{ p.file }}</span><span>{{ p.title }}</span></button>
         </sc-for>
@@ -481,8 +531,14 @@ footer{scroll-snap-align:end}
     </div>
   </section>
 
-  <section id="how" style="padding:24px clamp(20px,4vw,48px) 56px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
-    <div style="display:flex;flex-direction:column;gap:14px"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">03 / how it works</span><h2 style="margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:500;letter-spacing:-0.03em">What HYPHA Does</h2></div>
+    </div>
+  </div>
+
+  <div id="how" data-fold>
+    <h3><button type="button" aria-expanded="{{ fold.how.open }}" aria-controls="how-panel" sc-camel-on-click="{{ fold.how.toggle }}"><span>{{ fold.how.k }}</span><small>{{ fold.how.note }}</small><b aria-hidden="true">{{ fold.how.sign }}</b></button></h3>
+    <div id="how-panel" data-panel style="display:{{ fold.how.show }}">
+  <section style="padding:8px clamp(20px,4vw,48px) 56px;max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
+    <div style="display:flex;flex-direction:column;gap:14px"><h2 data-rise style="margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:500;letter-spacing:-0.03em"><span class="w"><i style="--i:0">What</i></span> <span class="w"><i style="--i:1">HYPHA</i></span> <span class="w"><i style="--i:2">Does</i></span></h2></div>
     <p style="margin:0;font-size:18px;line-height:1.6;color:var(--fg-soft);max-width:860px">HYPHA is a lightweight execution layer that intertwines existing computing resources into a unified compute fabric. It runs alongside the systems already in place (COBOL, Pandas, Spark, Kubernetes, plain Python) and removes the execution friction that makes those systems expensive to scale.</p>
     <div style="display:flex;flex-direction:column;border-top:1px solid var(--line)">
       <sc-for list="{{ does }}" as="d" hint-placeholder-count="5">
@@ -496,7 +552,7 @@ footer{scroll-snap-align:end}
 
   <section style="padding:24px clamp(20px,4vw,48px) 72px;max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:64px">
     <div style="display:flex;flex-direction:column;gap:24px">
-      <h2 style="margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:500;letter-spacing:-0.03em">Why HYPHA Matters</h2>
+      <h2 data-rise style="margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:500;letter-spacing:-0.03em"><span class="w"><i style="--i:0">Why</i></span> <span class="w"><i style="--i:1">HYPHA</i></span> <span class="w"><i style="--i:2">Matters</i></span></h2>
       <sc-for list="{{ why }}" as="w" hint-placeholder-count="3">
         <p style="margin:0;font-size:18px;line-height:1.55;color:var(--fg-soft);padding-left:20px;border-left:1px solid var(--line-strong)">{{ w }}</p>
       </sc-for>
@@ -524,6 +580,9 @@ footer{scroll-snap-align:end}
       </div>
     </sc-for>
   </section>
+    </div>
+  </div>
+  <div style="height:clamp(56px,7vw,88px)"></div>
   </div>
 
   <!-- ============ ABOUT & CONTACT ============ -->
@@ -532,7 +591,7 @@ footer{scroll-snap-align:end}
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:end">
       <div style="display:flex;flex-direction:column;gap:14px">
         <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)">About TKT, Inc.</span>
-        <h2 style="margin:0;font-size:clamp(40px,6vw,80px);font-weight:500;letter-spacing:-0.045em;line-height:.98">Inspired by Nature</h2>
+        <h2 data-rise style="margin:0;font-size:clamp(40px,6vw,80px);font-weight:500;letter-spacing:-0.045em;line-height:.98"><span class="w"><i style="--i:0">Inspired</i></span> <span class="w"><i style="--i:1">by</i></span> <span class="w"><i style="--i:2">Nature</i></span></h2>
       </div>
       <div style="display:flex;flex-direction:column;gap:14px">
         <p style="margin:0;font-size:22px;line-height:1.4">A world where compute is abundant, democratized and accessible to everyone.</p>
@@ -551,7 +610,7 @@ footer{scroll-snap-align:end}
   <section style="padding:56px clamp(20px,4vw,48px) 80px;max-width:1320px;margin:0 auto">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:64px">
       <div style="display:flex;flex-direction:column;gap:28px">
-        <h2 style="margin:0;font-size:clamp(30px,3.6vw,48px);font-weight:500;letter-spacing:-0.03em;line-height:1.05">See what your own machines could do.</h2>
+        <h2 data-rise style="margin:0;font-size:clamp(30px,3.6vw,48px);font-weight:500;letter-spacing:-0.03em;line-height:1.05"><span class="w"><i style="--i:0">See</i></span> <span class="w"><i style="--i:1">what</i></span> <span class="w"><i style="--i:2">your</i></span> <span class="w"><i style="--i:3">own</i></span> <span class="w"><i style="--i:4">machines</i></span> <span class="w"><i style="--i:5">could</i></span> <span class="w"><i style="--i:6">do.</i></span></h2>
         <p style="margin:0;font-size:18px;line-height:1.55;color:var(--fg-soft)">Reach out for consultations, partnerships, or support. Tell us about the jobs you wait on — we'll show you how HYPHA could help.</p>
         <div style="display:flex;flex-direction:column;gap:14px;font-size:18px">
           <div style="display:flex;gap:16px"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);width:96px;padding-top:4px">TELEPHONE</span><a href="tel:+18049642629">1 (804) 964-2629</a></div>
@@ -596,7 +655,7 @@ class Component extends DCLogic {
     ['contact', 'About & contact']
   ];
   OLD = { console: 'have', vision: 'have', about: 'contact', top: 'home' };
-  state = { theme: window.HYPHA_THEME ? window.HYPHA_THEME.get() : 'dark', tab: 'home', heroCount: 0, fleet: [], log: [], bench: 0, t_have: 0, t_heal: 0, t_jobs: 0, t_more: 0, paper: 0, pillar: 0,
+  state = { theme: window.HYPHA_THEME ? window.HYPHA_THEME.get() : 'dark', tab: 'home', fleet: [], log: [], bench: 0, open: {}, t_fleet: 0, pinP: {}, t_have: 0, t_heal: 0, t_jobs: 0, t_more: 0, paper: 0, pillar: 0,
     healStep: 0, healTick: 0, jobP: 0, jobDone: false, job: 0, scen: 0, gateAt: 0,
     form: { name: '', email: '', message: '', consent: false }, errors: { name: '', email: '', message: '', consent: '' }, sent: false, tried: false };
   heroRef = (el) => { if (el) this._heroEl = el; };
@@ -625,8 +684,10 @@ class Component extends DCLogic {
       counters: [{ label: 'rows', to: 9.5, d: 1, suf: ' million' }, { label: 'seconds', to: 2, pre: '< ' }] },
     { k: 'Piles of documents', who: 'Legal · research', headline: 'Over a million court opinions, cleaned and sorted.',
       counters: [{ label: 'court opinions', to: 1010062 }, { label: 'computers', to: 2 }] },
-    { k: 'Private AI', who: 'Any team with private data', headline: 'A large AI model on your own hardware. No cloud.',
-      counters: [{ label: 'graphics cards', to: 2 }, { label: 'cloud accounts', to: 0 }] }
+    { k: 'Private AI', who: 'Any team with private data', headline: 'Run a large AI model on computers you own, not cloud you pay for and barely use.',
+      // Harness release, 26 Feb 2025: an estimated 21% of enterprise cloud infrastructure spend, $44.5 billion in 2025, "is wasted on underutilized resources" (21% of Gartner's $211.856 billion forecast).
+      counters: [{ label: 'wasted by businesses on underused cloud in 2025 (estimate)', to: 44.5, d: 1, pre: '$', suf: ' billion' }, { label: 'cloud accounts needed with HYPHA', to: 0 }],
+      source: { t: 'Harness, FinOps in Focus 2025', u: 'https://www.harness.io/press-and-news/finops-in-focus-report-2025' } }
   ];
   gateData = [
     ['Reach', ''], ['Identity', ''], ['Permission', ''], ['Ability', ''], ['Role', '']
@@ -661,6 +722,12 @@ class Component extends DCLogic {
   makeNet(getEl, opts) {
     const net = { nodes: [], edges: [], c: null, ctx: null, W: 0, H: 0, mouse: null };
     const rnd = (a, b) => a + Math.random() * (b - a);
+    const joined = () => opts.join ? opts.join() : 1;
+    const at = (n) => {
+      const t = joined(), hub = net.nodes[0]; if (t >= 1 || n === hub) return { x: n.fx, y: n.fy };
+      const k = 1 + (1 - t) * .4, c = v => Math.max(.05, Math.min(.93, v));
+      return { x: c(hub.fx + (n.fx - hub.fx) * k), y: c(hub.fy + (n.fy - hub.fy) * k) };
+    };
     net.fit = () => { const c = net.c; if (!c) return; const r = c.getBoundingClientRect(), d = window.devicePixelRatio || 1; net.W = r.width; net.H = r.height; c.width = net.W * d; c.height = net.H * d; net.ctx.setTransform(d, 0, 0, d, 0, 0); };
     const pos = ev => { const r = net.c.getBoundingClientRect(); return { x: ev.clientX - r.left, y: ev.clientY - r.top }; };
     const onMove = ev => { net.mouse = pos(ev); }, onLeave = () => { net.mouse = null; }, onClick = ev => { const p = pos(ev); opts.onClick && opts.onClick(p.x, p.y); };
@@ -669,17 +736,17 @@ class Component extends DCLogic {
       net.c = el; net.ctx = el.getContext('2d'); el.addEventListener('mousemove', onMove); el.addEventListener('mouseleave', onLeave); el.addEventListener('click', onClick); net.fit();
     };
     net.add = (n) => {
-      const W = net.W || 16, H = net.H || 9;
       Object.assign(n, { born: performance.now(), status: n.status || 'live' });
-      if (!opts.manual) net.nodes.map(m => ({ m, d: Math.hypot((m.fx - n.fx) * W, (m.fy - n.fy) * H) })).sort((a, b) => a.d - b.d).slice(0, net.nodes.length > 4 ? 3 : 2)
-        .forEach(o => { const e = { a: o.m, b: n, o1: rnd(-.3, .3), o2: rnd(-.3, .3), p: 0, sp: rnd(.006, .014), pulses: [], br: [] }; for (let i = 0; i < 3; i++) e.br.push({ t: rnd(.15, .85), ang: rnd(-1.3, 1.3), len: rnd(10, 32) }); net.edges.push(e); });
+      const W = net.W || 16, H = net.H || 9;
+      if (opts.hub) { if (net.nodes.length) net.link(net.nodes[0], n); } // every computer joins through HYPHA, the first node
+      else if (!n.hidden && !n.solo) net.nodes.filter(m => !m.hidden).map(m => ({ m, d: Math.hypot((m.fx - n.fx) * W, (m.fy - n.fy) * H) })).sort((a, b) => a.d - b.d).slice(0, 2).forEach(o => net.link(o.m, n, { o1: rnd(-.3, .3), o2: rnd(-.3, .3), sp: rnd(.006, .014) }));
       net.nodes.push(n);
     };
-    net.hit = (x, y) => { let best = null, bd = 28; net.nodes.forEach(n => { const d = Math.hypot(n.fx * net.W - x, n.fy * net.H - y); if (d < bd) { bd = d; best = n; } }); return best; };
+    net.hit = (x, y) => { let best = null, bd = 28; net.nodes.forEach(n => { if (n.hidden) return; const q = at(n), d = Math.hypot(q.x * net.W - x, q.y * net.H - y); if (d < bd) { bd = d; best = n; } }); return best; };
     net.link = (a, b, extra) => { const e = Object.assign({ a, b, o1: rnd(-.25, .25), o2: rnd(-.25, .25), p: 0, sp: rnd(.008, .016), pulses: [], br: [] }, extra || {}); for (let i = 0; i < 2; i++) e.br.push({ t: rnd(.2, .8), ang: rnd(-1.3, 1.3), len: rnd(8, 22) }); net.edges.push(e); return e; };
     net.setStatus = (id, s) => { const n = net.nodes.find(x => x.id === id); if (n) n.status = s; };
     const pt = (e, t) => {
-      const W = net.W, H = net.H, ax = e.a.fx * W, ay = e.a.fy * H, bx = e.b.fx * W, by = e.b.fy * H, dx = bx - ax, dy = by - ay;
+      const W = net.W, H = net.H, A = at(e.a), B = at(e.b), ax = A.x * W, ay = A.y * H, bx = B.x * W, by = B.y * H, dx = bx - ax, dy = by - ay;
       const c1x = ax + dx * .33 - dy * e.o1, c1y = ay + dy * .33 + dx * e.o1, c2x = ax + dx * .66 - dy * e.o2, c2y = ay + dy * .66 + dx * e.o2, u = 1 - t;
       return { x: u*u*u*ax + 3*u*u*t*c1x + 3*u*t*t*c2x + t*t*t*bx, y: u*u*u*ay + 3*u*u*t*c1y + 3*u*t*t*c2y + t*t*t*by };
     };
@@ -692,10 +759,13 @@ class Component extends DCLogic {
       PAL = window.HYPHA_THEME.pal(); COL = { live: PAL.live, failed: PAL.failed, recovering: PAL.rec };
       const ctx = net.ctx, W = net.W, H = net.H; ctx.clearRect(0, 0, W, H); ctx.lineWidth = 1;
       if (opts.before) opts.before(ctx, W, H, now);
+      const join = joined();
       net.edges.forEach(e => {
+        if (e.from && now < e.from) return;
+        if (join < 1) { e.p = join; e.pulses = []; }
         if (e.hide) { e.p = Math.max(0, e.p - .05); if (e.p < .02) return; }
         const bad = e.a.status === 'failed' || e.b.status === 'failed', rec = e.a.status === 'recovering' || e.b.status === 'recovering';
-        const target = bad ? .22 : 1; e.p += (target - e.p) * (bad ? .08 : 0) + (bad ? 0 : (e.p < 1 ? e.sp : 0)); e.p = Math.min(1, e.p);
+        const target = bad ? .22 : 1; e.p += (target - e.p) * (bad ? .08 : 0) + (bad || join < 1 ? 0 : (e.p < 1 ? e.sp : 0)); e.p = Math.min(1, e.p);
         const col = bad ? COL.failed : rec ? COL.recovering : COL.live;
         ctx.strokeStyle = `rgba(${col},${bad ? .55 : PAL.ea})`; if (bad) ctx.setLineDash([2, 4]);
         ctx.beginPath(); const steps = 40, lim = Math.floor(steps * e.p);
@@ -709,41 +779,52 @@ class Component extends DCLogic {
         e.pulses = e.pulses.filter(u => { u.t += .014; const q = pt(e, u.f ? u.t : 1 - u.t); ctx.beginPath(); ctx.arc(q.x, q.y, 2, 0, 7); ctx.fill(); return u.t < 1; });
       });
       if (opts.cursorThread && net.mouse && net.nodes.length) {
-        const m = net.mouse; let best = null, bd = 1e9; net.nodes.forEach(n => { const d = Math.hypot(n.fx * W - m.x, n.fy * H - m.y); if (d < bd) { bd = d; best = n; } });
+        const m = net.mouse; let best = null, bd = 1e9; net.nodes.filter(n => !n.hidden).forEach(n => { const d = Math.hypot(n.fx * W - m.x, n.fy * H - m.y); if (d < bd) { bd = d; best = n; } });
         const x0 = best.fx * W, y0 = best.fy * H, mx = (x0 + m.x) / 2 + Math.sin(now / 300) * 18, my = (y0 + m.y) / 2 + Math.cos(now / 340) * 18;
         ctx.setLineDash([3, 5]); ctx.strokeStyle = `rgba(${COL.live},.6)`; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(mx, my, m.x, m.y); ctx.stroke(); ctx.setLineDash([]);
         ctx.strokeStyle = `rgba(${COL.live},.8)`; ctx.beginPath(); ctx.arc(m.x, m.y, 6, 0, 7); ctx.stroke();
       }
       const hov = !opts.cursorThread && net.mouse ? net.hit(net.mouse.x, net.mouse.y) : null;
       ctx.font = '10px "JetBrains Mono", monospace';
+      // The piece of work being carried, through HYPHA, from a failed computer to a healthy one
+      if (net.packet) {
+        const k = net.packet, line = n => net.edges.find(e => e.b === n), q = k.t < .5 ? pt(line(k.from), 1 - k.t * 2) : pt(line(k.to), k.t * 2 - 1);
+        ctx.fillStyle = `rgb(${COL.live})`; ctx.fillRect(q.x - 7, q.y - 5, 14, 10);
+        if (k.t > 0 && k.t < 1) { ctx.textAlign = 'center'; ctx.fillText('work', q.x, q.y - 12); ctx.textAlign = 'left'; }
+      }
       net.nodes.forEach(n => {
-        const x = n.fx * W, y = n.fy * H, age = Math.min(1, (now - n.born) / 600), col = COL[n.status] || COL.live;
+        if (n.hidden) return;
+        ctx.globalAlpha = n === net.nodes[0] && opts.join ? Math.max(.25, join) : Math.min(n.from && now < n.from ? .35 : 1, .45 + .55 * join);
+        const q0 = at(n), x = q0.x * W, y = q0.y * H, age = Math.min(1, (now - n.born) / 600), col = COL[n.status] || COL.live;
         const pulse = n.status === 'failed' ? 1 + Math.sin(now / 120) * .25 : 1;
         ctx.fillStyle = `rgba(${col},${n === hov ? .28 : .13})`; ctx.beginPath(); ctx.arc(x, y, 16 * age * pulse, 0, 7); ctx.fill();
         ctx.fillStyle = n.status === 'live' ? `rgb(${PAL.fg})` : `rgb(${col})`; ctx.beginPath(); ctx.arc(x, y, (n.big ? 5 : 3.5) * age, 0, 7); ctx.fill();
         const lw = Math.max(ctx.measureText(n.label).width, n.sub ? ctx.measureText(n.sub).width : 0), flip = x + 10 + lw + 6 > W;
         ctx.textAlign = opts.labelAbove ? 'center' : flip ? 'right' : 'left'; const lx = opts.labelAbove ? x : flip ? x - 10 : x + 10;
         ctx.fillStyle = n.status === 'live' ? `rgba(${PAL.fg},${PAL.la})` : `rgba(${col},.95)`; ctx.fillText(n.label, lx, opts.labelAbove ? y - 20 : y - 8);
-        if (n.sub) { ctx.fillStyle = `rgba(${PAL.muted},${PAL.sa})`; ctx.fillText(n.sub, lx, y + 5); }
-        ctx.textAlign = 'left';
+        if (n.sub) { ctx.fillStyle = `rgba(${PAL.muted},${PAL.sa})`; ctx.fillText(join < .5 ? 'idle' : n.sub, lx, y + 5); }
+        ctx.textAlign = 'left'; ctx.globalAlpha = 1;
       });
     };
     return net;
   }
 
-  // Scroll to a section (or an id inside one), to its top or, with opt.end, its last screenful.
+  // Open or close a row of Know more.
+  unfold(id, open) { this.setState({ open: Object.assign({}, this.state.open, { [id]: open }) }); this.later(() => this.spy(), 60); }
+  // Scroll to a section (or an id inside one), to its top.
   // The tab lights up at once and stays lit until the page arrives.
   setTab(k, e, opt) {
     if (e && e.preventDefault) e.preventDefault();
     const el = document.getElementById(k); if (!el) return;
     const sec = el.closest('[data-screen-label]'); if (sec) this.setActive(sec.id);
+    if (el.hasAttribute('data-fold')) this.unfold(k, true);
     const root = document.documentElement, o = opt || {};
     const target = () => {
       const r = el.getBoundingClientRect(), vh = window.innerHeight, navH = document.querySelector('nav').offsetHeight - 1;
       const top = k === 'home' ? 0 : r.top + window.scrollY - navH;
-      return Math.max(0, Math.min(root.scrollHeight - vh, o.end ? Math.max(top, r.bottom + window.scrollY - vh) : top));
+      return Math.max(0, Math.min(root.scrollHeight - vh, top));
     };
-    this._moving = true; root.style.scrollSnapType = 'none'; // snapping would fight the glide; arrive() turns it back on
+    this._moving = true;
     try { history.replaceState(null, '', '#' + k); } catch (err) {}
     const to = (y) => window.scrollTo({ top: y, behavior: 'instant' }), vh = window.innerHeight;
     let from = window.scrollY; const dist = target() - from, t0 = performance.now(), ms = 450;
@@ -758,35 +839,63 @@ class Component extends DCLogic {
       if (p >= 1) this.arrive();
     }, 12);
   }
-  // Mouse wheel and trackpad: inside a section scroll freely; at its edge, one push carries on to the next section.
-  onWheel = (e) => {
-    const now = Date.now(), quiet = now - (this._wheelAt || 0) > 150; this._wheelAt = now;
-    if (this._held) {
-      // Swallow the rest of the push that started the move (trackpads keep coasting).
-      if (this._moving || (!quiet && now - this._arrived < 700)) { e.preventDefault(); return; }
-      this._held = false;
-    }
-    this.arrive();
-    if (e.ctrlKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-    const box = e.target.closest && e.target.closest('textarea'); if (box && box.scrollHeight > box.clientHeight) return;
-    const vh = window.innerHeight, navH = document.querySelector('nav').offsetHeight, mid = navH + (vh - navH) / 2, down = e.deltaY > 0;
-    const i = this.TABS.findIndex(([id]) => { const r = document.getElementById(id).getBoundingClientRect(); return r.top <= mid && r.bottom > mid; });
-    const next = i < 0 ? null : this.TABS[i + (down ? 1 : -1)]; if (!next) return;
-    const r = document.getElementById(this.TABS[i][0]).getBoundingClientRect();
-    if (down ? r.bottom > vh + 4 : r.top < navH - 4) return;
-    e.preventDefault(); this._held = true; this.setTab(next[0], null, { end: !down });
-  };
-  arrive = () => { if (!this._moving) return; clearInterval(this._glide); this._moving = false; this._arrived = Date.now(); document.documentElement.style.scrollSnapType = ''; this.spy(); };
+  // The glide is over, or the visitor has started scrolling and takes over from it.
+  arrive = () => { if (!this._moving) return; clearInterval(this._glide); this._moving = false; this.spy(); };
   setActive(k) {
     if (k === this._active) return; this._active = k; this.setState({ tab: k });
     // keep the lit tab in view in the phone's swipeable row
     const row = document.querySelector('[data-tabs]'), b = row && row.querySelectorAll('[data-tab]')[this.TABS.findIndex(t => t[0] === k)];
     if (b && row.scrollWidth > row.clientWidth) row.scrollTo({ left: b.offsetLeft - row.offsetLeft - (row.clientWidth - b.offsetWidth) / 2 });
   }
+  // Pin each scroll-driven demo that fits on the screen; on phones and small windows they play on their own instead.
+  fitPins() {
+    const nav = document.querySelector('nav'), room = window.innerHeight - (nav ? nav.offsetHeight - 1 : 0);
+    const ok = window.innerWidth >= 900 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('[data-pin]').forEach(el => {
+      el.classList.toggle('pinned', ok); if (!ok) return;
+      const st = el.firstElementChild, a = st.firstElementChild.getBoundingClientRect(), b = st.lastElementChild.getBoundingClientRect();
+      if (b.bottom - a.top + 28 > room + 1) el.classList.remove('pinned');
+    });
+    this.readPins();
+  }
+  // How far each pinned demo has been scrolled, 0 to 1.
+  readPins() {
+    const out = {}, was = this.state.pinP; let moved = false;
+    document.querySelectorAll('[data-pin].pinned').forEach(el => {
+      const r = el.getBoundingClientRect(), st = el.firstElementChild, k = el.getAttribute('data-pin');
+      out[k] = Math.round(Math.max(0, Math.min(1, (parseFloat(getComputedStyle(st).top) - r.top) / (r.height - st.offsetHeight))) * 1000) / 1000;
+    });
+    ['have', 'heal', 'security'].forEach(k => {
+      if (out[k] === was[k]) return; moved = true;
+      if (k === 'heal' && !this.healBusy) this.healByHand = false; // scrolling takes over from the Unplug button
+      if (k === 'security') { clearInterval(this._g); this.gatesByHand = false; }
+    });
+    if (moved) { this.state.pinP = out; this.setState({ pinP: out }); this.setHeal(); }
+  }
+  seg(p, a, b) { return Math.max(0, Math.min(1, (p - a) / (b - a))); }
+  ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  // Separate computers (0) to one shared pool (1), then the power bar.
+  fleetJoin() {
+    const p = this.state.pinP.have === undefined ? this.state.t_fleet : this.state.pinP.have;
+    return { t: this.ease(this.seg(p, .06, .62)), power: this.seg(p, .58, .88) };
+  }
+  // Self-healing, by scroll: one computer fails, its work crosses HYPHA to another, the job never stops.
+  healScroll() {
+    const p = this.state.pinP.heal; if (p === undefined || this.healByHand) return null;
+    const done = this.seg(p, .04, .9) * 100;
+    return { move: this.ease(this.seg(p, .38, .62)), failed: p >= .3, step: p < .3 ? 0 : p < .38 ? 1 : p < .62 ? 2 : 3, done };
+  }
+  setHeal() {
+    const h = this.healScroll(); if (!this.healNodes || this.healBusy) return;
+    if (!h) { if (this.state.pinP.heal === undefined) { this.heal.packet = null; this.healNodes.forEach(n => { n.status = 'live'; }); } return; }
+    this.healNodes.forEach((n, i) => { n.status = i === 2 && h.failed ? 'failed' : 'live'; });
+    this.heal.packet = { from: this.healNodes[2], to: this.healNodes[5], t: h.move };
+  }
   // On scroll: light the tab for the section being read, and start each section's animation the first time it is seen.
   spy = () => {
     const nav = document.querySelector('nav'), navH = nav ? nav.offsetHeight : 0, vh = window.innerHeight, root = document.documentElement;
     if (navH !== this._navH) { this._navH = navH; root.style.scrollPaddingTop = (navH - 1) + 'px'; root.style.setProperty('--nav-h', (navH - 1) + 'px'); }
+    this.readPins();
     if (this._moving) return;
     let k = 'home'; const line = navH + (vh - navH) * .35;
     this.TABS.forEach(([id]) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= line) k = id; });
@@ -795,39 +904,65 @@ class Component extends DCLogic {
     this._played = this._played || {};
     document.querySelectorAll('[data-play]').forEach(el => {
       const key = el.getAttribute('data-play'), r = el.getBoundingClientRect();
-      if (this._played[key] || r.top > vh * .7 || r.bottom < navH) return;
+      if (this._played[key] || r.top > vh * .7 || r.bottom < navH || el.parentElement.classList.contains('pinned')) return;
       this._played[key] = true; if (key === 'security') this.runGates(); else this.replay(key);
     });
+    document.querySelectorAll('[data-rise]:not(.in),[data-trace]:not(.in),[data-fan]:not(.in)').forEach(el => {
+      const r = el.getBoundingClientRect(); if (r.top < vh * .86 && r.bottom > navH) el.classList.add('in');
+    });
   };
+  onResize = () => { this.spy(); this.fitPins(); };
   onHash = () => { const h = location.hash.slice(1); this.setTab(this.OLD[h] || h); };
   componentDidMount() {
     let h = (location.hash || '').slice(1); h = this.OLD[h] || h;
     if (!window.HYPHA_DATA) this._w = setInterval(() => { if (window.HYPHA_DATA) { clearInterval(this._w); this.forceUpdate(); } }, 50);
     const kinds = ['laptop', 'desktop', 'server', 'GPU', 'CPU', 'NPU', 'TPU'];
-    this.hero = this.makeNet(() => (this._heroEl && this._heroEl.isConnected) ? this._heroEl : document.querySelector('canvas[data-net="hero"]'), {
-      cursorThread: true,
-      onClick: (x, y) => { if (this.hero.nodes.length >= 48) return; this.hero.add({ fx: x / this.hero.W, fy: y / this.hero.H, label: kinds[Math.floor(Math.random() * kinds.length)].toUpperCase() }); this.setState({ heroCount: this.hero.nodes.length }); }
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches, t0 = performance.now();
+    // The home mesh, with the word HYPHA at its centre. Positions are fractions of the screen; phones get it above the text.
+    const mesh = [[.56,.14,'SERVER'],[.73,.09,'GPU'],[.9,.16,'NPU'],[.64,.36,'LAPTOP'],[.82,.32,'DESKTOP'],[.96,.46,'LAPTOP'],[.55,.6,'CPU'],[.76,.7,'SERVER'],[.9,.74,'DESKTOP'],[.63,.84,'GPU'],[.8,.9,'LAPTOP']].map(s => ({ at: s, label: s[2], solo: true }));
+    const place = () => mesh.forEach(n => {
+      const wide = window.innerWidth >= 900;
+      n.fx = wide ? n.at[0] : .5 + (n.at[0] - .755) * 2.05; n.fy = wide ? n.at[1] : .27 + (n.at[1] - .5) * .5;
     });
-    [[.56,.14,'SERVER'],[.73,.09,'GPU'],[.9,.16,'NPU'],[.64,.36,'LAPTOP'],[.82,.32,'DESKTOP'],[.96,.46,'LAPTOP'],[.55,.6,'CPU'],[.74,.56,'SERVER'],[.9,.72,'DESKTOP'],[.63,.84,'GPU'],[.8,.9,'LAPTOP']].forEach(s => this.hero.add({ fx: s[0], fy: s[1], label: s[2] }));
+    // Every computer has its own thread into the word, at the nearest point of the letters.
+    const rooted = [];
+    const root = (n, from) => { const a = { hidden: true }; this.hero.add(a); this.hero.link(a, n, { sp: .02, p: still ? 1 : 0, from }); rooted.push([a, n]); };
+    const plant = () => {
+      const net = this.hero; place();
+      rooted.forEach(([a, n]) => { const q = this.word.nearest(n.fx * net.W, n.fy * net.H); if (q) { a.fx = q.x / net.W; a.fy = q.y / net.H; } });
+    };
+    this.word = window.HYPHA_WORD(() => document.querySelector('[data-word]'), plant);
+    this.hero = this.makeNet(() => (this._heroEl && this._heroEl.isConnected) ? this._heroEl : document.querySelector('canvas[data-net="hero"]'), {
+      cursorThread: true, before: (ctx, W, H, now) => this.word.draw(ctx, this.hero.c, W, H, now),
+      onClick: (x, y) => {
+        const net = this.hero; if (!this.word.ready() || rooted.length >= 48) return;
+        const n = { fx: x / net.W, fy: y / net.H, label: kinds[Math.floor(Math.random() * kinds.length)].toUpperCase() };
+        net.add(n); root(n); plant();
+      }
+    });
+    place();
+    // Threads grow out of the word, light each computer they reach, then the computers link to each other.
+    mesh.forEach((n, i) => { this.hero.add(n); const from = still ? 0 : t0 + 900 + i * 110; if (!still) n.from = from + 700; root(n, from); });
+    [[0,1],[1,2],[0,3],[1,3],[1,4],[2,4],[2,5],[4,5],[3,6],[5,8],[7,8],[7,10],[8,10],[9,10],[7,9],[6,9]].forEach(([a, b]) =>
+      this.hero.link(mesh[a], mesh[b], { p: still ? 1 : 0, from: still ? 0 : Math.max(mesh[a].from, mesh[b].from) + 200 }));
 
     // Chapter 1: the shared pool
-    this.con = this.makeNet(() => (this._conEl && this._conEl.isConnected) ? this._conEl : document.querySelector('canvas[data-net="console"]'), { pulseRate: .02 });
-    this.con.add({ fx: .5, fy: .5, label: 'SHARED POOL', big: true, id: 0 });
+    this.con = this.makeNet(() => (this._conEl && this._conEl.isConnected) ? this._conEl : document.querySelector('canvas[data-net="console"]'), { pulseRate: .02, hub: true, join: () => this.fleetJoin().t });
+    this.con.add({ fx: .5, fy: .5, label: 'HYPHA', big: true, id: 0 });
     [['Laptop', 'Windows'], ['Desktop', 'Ubuntu'], ['Server', 'Red Hat']].forEach(([k, o]) => this.addDevice(k, o, true));
-    this.setState({ heroCount: this.hero.nodes.length, log: ['3 machines already sharing their spare capacity'] });
+    this.setState({ log: ['3 machines already sharing their spare capacity'] });
 
 
     // Chapter 2: self-healing
     this.heal = this.makeNet(() => (this._healEl && this._healEl.isConnected) ? this._healEl : document.querySelector('canvas[data-net="heal"]'), {
-      manual: true, pulseRate: .03,
+      hub: true, pulseRate: .03,
       onClick: (x, y) => { const n = this.heal.hit(x, y); if (n && n.id) this.unplug(n.id); }
     });
     const hub = { fx: .5, fy: .5, label: 'HYPHA', big: true, id: 0 }; this.heal.add(hub);
     this.healNodes = [[.18, .22, 'LAPTOP'], [.5, .12, 'DESKTOP'], [.8, .22, 'SERVER'], [.82, .78, 'GRAPHICS CARD'], [.5, .88, 'LAPTOP'], [.16, .78, 'SERVER']]
-      .map((r, i) => { const n = { fx: r[0], fy: r[1], label: r[2], id: i + 1 }; this.heal.add(n); this.heal.link(hub, n); return n; });
-    this.healNodes.forEach((n, i) => this.heal.link(n, this.healNodes[(i + 1) % this.healNodes.length]));
+      .map((r, i) => { const n = { fx: r[0], fy: r[1], label: r[2], id: i + 1 }; this.heal.add(n); return n; });
     this._jp = setInterval(() => {
-      if (this.state.tab !== 'heal' || this.state.jobDone) return;
+      if (this.state.tab !== 'heal' || this.state.jobDone || this.healScroll()) return;
       const paused = this.state.healStep === 1;
       if (paused) return;
       const p = Math.min(100, this.state.jobP + .8);
@@ -839,15 +974,17 @@ class Component extends DCLogic {
     const loop = () => { cancelAnimationFrame(this._raf); const now = performance.now(); last = now; [this.hero, this.con, this.heal].forEach(n => n && n.draw(now)); this._raf = requestAnimationFrame(loop); };
     this._raf = requestAnimationFrame(loop);
     this._wd = setInterval(() => { if (performance.now() - last > 60) loop(); }, 33);
-    this.spy();
+    document.documentElement.classList.add('anim');
+    this.spy(); this.fitPins();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { this.fitPins(); this.spy(); });
     if (h && h !== 'home') {
       // Opened on a section link: go there, and correct once if late fonts moved things before the visitor scrolled.
       this.setTab(h, null, { instant: true }); const y = window.scrollY;
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (Math.abs(window.scrollY - y) < 2) this.setTab(h, null, { instant: true }); });
     }
-    window.addEventListener('scroll', this.spy, { passive: true }); window.addEventListener('touchmove', this.arrive, { passive: true }); window.addEventListener('wheel', this.onWheel, { passive: false }); window.addEventListener('resize', this.spy); window.addEventListener('hashchange', this.onHash);
+    window.addEventListener('scroll', this.spy, { passive: true }); window.addEventListener('touchmove', this.arrive, { passive: true }); window.addEventListener('wheel', this.arrive, { passive: true }); window.addEventListener('resize', this.onResize); window.addEventListener('hashchange', this.onHash);
   }
-  componentWillUnmount() { [this._w, this._wd, this._jp, this._g, this._glide].concat(Object.values(this._anim || {})).forEach(clearInterval); window.removeEventListener('scroll', this.spy); window.removeEventListener('touchmove', this.arrive); window.removeEventListener('wheel', this.onWheel); window.removeEventListener('resize', this.spy); window.removeEventListener('hashchange', this.onHash); cancelAnimationFrame(this._raf); (this._to || []).forEach(clearTimeout); }
+  componentWillUnmount() { [this._w, this._wd, this._jp, this._g, this._glide].concat(Object.values(this._anim || {})).forEach(clearInterval); window.removeEventListener('scroll', this.spy); window.removeEventListener('touchmove', this.arrive); window.removeEventListener('wheel', this.arrive); window.removeEventListener('resize', this.onResize); window.removeEventListener('hashchange', this.onHash); cancelAnimationFrame(this._raf); (this._to || []).forEach(clearTimeout); }
   pushLog(t, kind) { this.setState(s => ({ log: s.log.concat([(kind || '') + t]).slice(-4) })); }
   later(fn, ms) { this._to = this._to || []; this._to.push(setTimeout(fn, ms)); }
   spot() {
@@ -871,15 +1008,19 @@ class Component extends DCLogic {
     const live = this.healNodes.filter(n => n.status === 'live');
     const n = id ? this.healNodes.find(x => x.id === id) : live[Math.floor(Math.random() * live.length)];
     if (!n || n.status !== 'live') return;
+    const h = this.healScroll();
+    if (h) { this.healByHand = true; this.healNodes.forEach(x => { x.status = 'live'; }); this.setState({ jobP: h.done >= 90 ? 10 : h.done, jobDone: false }); }
     this.healBusy = true;
+    const others = this.healNodes.filter(x => x !== n), to = others[Math.floor(Math.random() * others.length)], t0 = performance.now();
+    this.heal.packet = { from: n, to, get t() { return Math.max(0, Math.min(1, (performance.now() - t0 - 1000) / 1600)); } };
     const set = (st) => { n.status = st; this.setState({ healTick: Date.now() }); };
     set('failed'); this.setState({ healStep: 1 });
     this.later(() => { set('recovering'); this.setState({ healStep: 2 }); }, 1400);
     this.later(() => { set('live'); this.setState({ healStep: 3 }); }, 2800);
-    this.later(() => { this.healBusy = false; this.setState({ healStep: 0 }); }, 4800);
+    this.later(() => { this.healBusy = false; this.heal.packet = null; this.setState({ healStep: 0 }); }, 4800);
   }
   runGates() {
-    clearInterval(this._g); this.setState({ gateAt: 0 });
+    clearInterval(this._g); this.gatesByHand = true; this.setState({ gateAt: 0 });
     const s = this.scenData[this.state.scen], end = s.stop < 0 ? 5 : s.stop + 1;
     this._g = setInterval(() => { const a = this.state.gateAt + 1; this.setState({ gateAt: a }); if (a >= end) clearInterval(this._g); }, 650);
   }
@@ -899,7 +1040,11 @@ class Component extends DCLogic {
     const b = this.benches[st.bench], P = D.papers[st.paper] || {};
     const form = window.HYPHA_FORM ? window.HYPHA_FORM(this) : {};
     const healthy = (this.healNodes || []).filter(n => n.status === 'live').length;
-    const job = this.jobsData[st.job], scen = this.scenData[st.scen], gEnd = scen.stop < 0 ? 5 : scen.stop + 1, gDone = st.gateAt >= gEnd;
+    const job = this.jobsData[st.job], scen = this.scenData[st.scen], gEnd = scen.stop < 0 ? 5 : scen.stop + 1;
+    const gp = this.gatesByHand ? undefined : st.pinP.security, gPos = gp === undefined ? st.gateAt - 1 : -.6 + this.seg(gp, .05, .82) * (gEnd - .4);
+    const gAt = gp === undefined ? st.gateAt : Math.min(gEnd, Math.max(0, Math.floor(gPos + 1.02))), gDone = gAt >= gEnd;
+    const fj = this.fleetJoin(), fn = st.fleet.length, left = Math.round(fn + (1 - fn) * fj.t);
+    const hs = this.healScroll(), jobP = hs ? hs.done : st.jobP, jobDone = hs ? hs.done >= 100 : st.jobDone, healStep = hs ? hs.step : st.healStep;
     const vTone = scen.kind === 'ok' ? 'var(--accent)' : scen.kind === 'redirect' ? 'var(--recover)' : 'var(--warn)';
     return Object.assign({
       tabs: this.TABS.map(([k, l]) => ({ label: l, current: k === st.tab ? 'true' : 'false', onClick: (e) => this.setTab(k, e), bg: k === st.tab ? 'var(--accent-bg)' : 'transparent', fg: k === st.tab ? 'var(--on-accent)' : 'var(--muted)', border: k === st.tab ? 'var(--accent-bg)' : 'var(--line)' })),
@@ -907,13 +1052,13 @@ class Component extends DCLogic {
       toggleTheme: () => this.setState({ theme: window.HYPHA_THEME.set(st.theme === 'light' ? 'dark' : 'light') }),
       themeIcon: st.theme === 'light' ? '☾' : '☀', themeLabel: st.theme === 'light' ? 'Dark' : 'Light',
       themeAria: st.theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode',
-      heroRef: this.heroRef, consoleRef: this.consoleRef, healRef: this.healRef, heroCount: st.heroCount,
+      heroRef: this.heroRef, consoleRef: this.consoleRef, healRef: this.healRef,
 
       doors: this.doorData.map(d => Object.assign({ onClick: () => this.setTab(d.tab) }, d)),
 
       kinds: Object.keys(this.weights).map(k => ({ k, onClick: () => this.addDevice(k) })),
       fleet: st.fleet.map(f => ({ weight: this.weights[f.kind], seg: ['var(--seg1)', 'var(--seg2)', 'var(--seg3)'][f.id % 3] })),
-      fleetCount: st.fleet.length, osCount: new Set(st.fleet.map(f => f.os)).size,
+      fleetFig: left > 1 ? String(left) : fn + ' → 1', fleetLabel: left > 1 ? fn + ' separate computers, mostly idle' : fn + ' computers working as one', fleetPower: (fj.power * 100).toFixed(1) + '%', osCount: new Set(st.fleet.map(f => f.os)).size,
       log: st.log.map(l => ({ t: '> ' + l.replace(/^\+ /, ''), color: l.startsWith('+ ') ? 'var(--accent)' : 'var(--muted)' })),
       memBars: [
         { label: 'The AI model needs', v: 55, max: 64, unit: ' GB', color: 'var(--warn)' },
@@ -923,33 +1068,36 @@ class Component extends DCLogic {
       ].map(x => this.bar(x, st.t_have)),
 
       unplug: () => this.unplug(), healthyCount: healthy, healthColor: healthy === 6 ? 'var(--accent)' : 'var(--warn)',
-      jobW: st.jobP.toFixed(1) + '%',
-      jobLabel: st.jobDone ? 'done ✓' : st.healStep === 1 ? Math.floor(st.jobP) + '% · moving work…' : Math.floor(st.jobP) + '%',
+      jobW: jobP.toFixed(1) + '%',
+      jobLabel: jobDone ? 'done ✓' : healStep === 1 || (hs && healStep === 2) ? Math.floor(jobP) + '% · moving work…' : Math.floor(jobP) + '%',
       healSteps: this.healData.map(([k, body], i) => {
-        const on = i === st.healStep, past = st.healStep > 0 && i < st.healStep;
+        const on = i === healStep, past = healStep > 0 && i < healStep;
         return { n: pad(i), k, body, bg: on ? 'var(--panel-sel)' : 'transparent', op: on ? 1 : past ? .8 : .5,
           numColor: on ? (i === 1 ? 'var(--warn)' : 'var(--accent)') : 'var(--dim)', color: on ? 'var(--fg)' : 'var(--fg-soft)' };
       }),
       marathon: [{ label: 'hours non-stop', to: 59 }, { label: 'crashes', to: 0 }, { label: 'people needed to step in', to: 0 }].map(c => this.counter(c, st.t_heal)),
 
       jobs: this.jobsData.map((j, i) => ({ n: pad(i), k: j.k, who: j.who, onClick: () => { this.setState({ job: i }); this.replay('jobs'); }, bg: i === st.job ? 'var(--panel-sel)' : 'transparent', fg: i === st.job ? 'var(--accent)' : 'var(--fg-soft)' })),
-      job, jobCounters: job.counters.map(c => this.counter(c, st.t_jobs)),
+      job, jobSource: job.source || null, jobCounters: job.counters.map(c => this.counter(c, st.t_jobs)),
 
       scens: this.scenData.map((s, i) => Object.assign({ k: s.k, onClick: () => { this.setState({ scen: i }); this.later(() => this.runGates(), 0); } }, pill(i === st.scen))),
       gates: this.gateData.map(([k, q], i) => {
-        const done = i < st.gateAt, fail = done && i === scen.stop, pass = done && !fail;
+        const done = i < gAt, fail = done && i === scen.stop, pass = done && !fail;
         const failTone = scen.kind === 'redirect' ? 'var(--recover)' : 'var(--warn)';
         return { k, q, sym: pass ? '✓' : fail ? '✕' : String(i + 1), ring: fail ? failTone : pass ? 'var(--accent)' : 'var(--line-strong)',
           fill: pass ? 'var(--accent-bg)' : 'var(--bg)', mark: pass ? 'var(--on-accent)' : fail ? failTone : 'var(--faint)', color: done ? 'var(--fg)' : 'var(--muted)' };
       }),
-      gateLine: (st.gateAt <= 1 ? 0 : Math.min(st.gateAt - 1, 4) / 4 * 80).toFixed(1) + '%',
+      gateLine: (Math.max(0, Math.min(gPos, 4)) / 4 * 80).toFixed(2) + '%', gateToken: (10 + Math.max(-.45, Math.min(gPos, 4)) / 4 * 80).toFixed(2) + '%', gateMove: gp === undefined ? 'width .45s ease,left .45s ease' : 'none',
       gateLineColor: gDone && scen.stop >= 0 ? vTone : 'var(--accent)',
       verdictTag: gDone ? scen.tag : 'checking…', verdict: gDone ? scen.text : 'HYPHA asks each question in turn…',
       verdictBg: gDone ? (scen.kind === 'ok' ? 'var(--accent-bg)' : 'transparent') : 'var(--track)',
       verdictFg: gDone ? (scen.kind === 'ok' ? 'var(--on-accent)' : vTone) : 'var(--muted)',
       keeps: this.keepData,
 
-      jumps: [['Verified results', 'results'], ['White papers', 'papers'], ['How it works', 'how']].map(([k, id]) => ({ k, onClick: () => this.setTab(id) })),
+      fold: Object.fromEntries([['results', 'Verified results', this.benches.length + ' benchmark runs to replay'], ['papers', 'White papers', 'Read the summaries or the full PDFs'], ['how', 'How it works', 'What HYPHA does and why it matters']].map(([id, k, note]) => {
+        const open = !!st.open[id];
+        return [id, { k, note, open: String(open), sign: open ? '−' : '+', show: open ? 'block' : 'none', toggle: () => this.unfold(id, !open) }];
+      })),
       does: D.does.map((d, i) => ({ n: pad(i), text: d.text })), why: D.why, values: D.values, os: D.os,
       benches: this.benches.map((x, i) => ({ k: x.k, bg: i === st.bench ? 'var(--bg)' : 'transparent', fg: i === st.bench ? 'var(--accent)' : 'var(--on-accent)', onClick: () => { this.setState({ bench: i }); this.replay('more'); } })),
       bench: b, replay: () => this.replay('more'),
